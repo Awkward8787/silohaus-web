@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      try {
+        var theme = localStorage.getItem("silohaus-theme");
+        if (theme === "light" || theme === "dark") {
+          document.documentElement.setAttribute("data-theme", theme);
+        }
+      } catch (e) {}
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Silohaus</title>
+    <meta
+      name="description"
+      content="Silohaus is a local-first multi-profile browser for Mac and Windows. Unlimited local profiles and proxies, with a fail-closed IP, DNS, and WebRTC check before launch."
+    />
+    <link rel="canonical" href="https://silohaus.online/" />
+    <link rel="icon" href="/silohaus-icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:title" content="Silohaus" />
+    <meta
+      property="og:description"
+      content="Local-first multi-profile browser for Mac and Windows. Unlimited local profiles and proxies."
+    />
+    <meta property="og:image" content="https://silohaus.online/og.png" />
+    <meta property="og:url" content="https://silohaus.online/" />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#0A0C10" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

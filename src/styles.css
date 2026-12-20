@@ -1,0 +1,131 @@
+@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
+@import "@astryxdesign/theme-neutral/theme.css";
+@import "@astryxdesign/core/tailwind-theme.css";
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@theme inline {
+  --font-sans: "IBM Plex Sans", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace;
+  --color-sh-canvas: var(--sh-canvas);
+  --color-sh-surface: var(--sh-surface);
+  --color-sh-elevated: var(--sh-elevated);
+  --color-sh-line: var(--sh-line);
+  --color-sh-line-strong: var(--sh-line-strong);
+  --color-sh-ink: var(--sh-ink);
+  --color-sh-secondary: var(--sh-secondary);
+  --color-sh-muted: var(--sh-muted);
+  --color-sh-link: var(--sh-link);
+  --color-sh-cobalt: var(--sh-cobalt);
+}
+
+html {
+  --font-family-body: "IBM Plex Sans", "Segoe UI", sans-serif;
+  --font-family-heading: "IBM Plex Sans", "Segoe UI", sans-serif;
+  --font-family-code: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --sh-canvas: #0a0c10;
+  --sh-surface: #121722;
+  --sh-elevated: #181e2b;
+  --sh-line: #1e2636;
+  --sh-line-strong: #2c384c;
+  --sh-ink: #f2f5fa;
+  --sh-secondary: #b8c4d9;
+  --sh-muted: #8b98ae;
+  --sh-link: #6ea0ff;
+  --sh-cobalt: #4f8bff;
+  --sh-focus: #6ea0ff;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --sh-canvas: #f4f6fa;
+  --sh-surface: #ffffff;
+  --sh-elevated: #eef2f8;
+  --sh-line: #d5ddea;
+  --sh-line-strong: #c3cddd;
+  --sh-ink: #0a0c10;
+  --sh-secondary: #2c384c;
+  --sh-muted: #5c6b82;
+  --sh-link: #3e6bc3;
+  --sh-cobalt: #4f8bff;
+  --sh-focus: #3e6bc3;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--sh-canvas);
+  color: var(--sh-ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+:focus-visible {
+  outline: 2px solid var(--sh-focus);
+  outline-offset: 3px;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 50;
+  background: var(--sh-cobalt);
+  color: #0a0c10;
+  padding: 0.5rem 0.75rem;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+.badge-live,
+.badge-check,
+.badge-halt {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.01em;
+}
+
+.badge-live {
+  color: #6ee7b7;
+  background: #0e2a22;
+}
+
+.badge-check {
+  color: #fcd34d;
+  background: #2e2308;
+}
+
+.badge-halt {
+  color: #fda4af;
+  background: #33111a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
