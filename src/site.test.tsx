@@ -144,7 +144,7 @@ describe("download, docs, and policies", () => {
     );
     expect(screen.getByRole("link", { name: "Download Windows Setup" })).toHaveAttribute(
       "href",
-      "https://api.silohaus.online/v1/downloads/win",
+      "https://api.silohaus.online/v1/downloads/windows",
     );
     expect(screen.getAllByText(/SHA-256/).length).toBeGreaterThanOrEqual(3);
     expect(screen.getByText("Coming soon")).toBeInTheDocument();

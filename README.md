@@ -28,7 +28,7 @@ Copy `.env.example` to `.env` if you need to override the defaults. No secrets b
 | `VITE_API_URL` | `https://api.silohaus.online` |
 | `VITE_MAC_DMG_URL` | `$VITE_API_URL/v1/downloads/mac` |
 | `VITE_MAC_ZIP_URL` | `$VITE_API_URL/v1/downloads/mac.zip` |
-| `VITE_WIN_EXE_URL` | `$VITE_API_URL/v1/downloads/win` |
+| `VITE_WIN_EXE_URL` | `$VITE_API_URL/v1/downloads/windows` |
 | `VITE_MAC_DMG_SHA256` | empty until the release publishes a digest |
 | `VITE_MAC_ZIP_SHA256` | empty until the release publishes a digest |
 | `VITE_WIN_EXE_SHA256` | empty until the release publishes a digest |

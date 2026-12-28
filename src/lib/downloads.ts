@@ -37,7 +37,7 @@ export function downloadFiles(): DownloadFile[] {
       id: "win-exe",
       name: "Windows Setup EXE",
       label: "Download Windows Setup",
-      href: configured("VITE_WIN_EXE_URL", `${api}/v1/downloads/win`),
+      href: configured("VITE_WIN_EXE_URL", `${api}/v1/downloads/windows`),
       sha256: configured("VITE_WIN_EXE_SHA256", ""),
       note: "64-bit installer. You choose the install folder.",
     },

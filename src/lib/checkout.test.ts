@@ -22,8 +22,7 @@ describe("checkout client", () => {
     );
     const body = JSON.parse(String(fetchImpl.mock.calls[0][1].body));
     expect(body).toEqual({
-      plan: "business",
-      interval: "annual",
+      plan_id: "business_annual",
       email: "reader@example.com",
     });
   });
@@ -36,6 +35,27 @@ describe("checkout client", () => {
     const result = await requestCheckout({ ...input, method: "card" }, fetchImpl);
     expect(result).toEqual({ ok: true, url: "https://checkout.square.site/pay" });
     expect(fetchImpl.mock.calls[0][0]).toBe("https://api.silohaus.online/v1/checkout/square");
+  });
+
+  it("sends the license server plan_id and follows its payment_url", async () => {
+    const fetchImpl = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        invoice_id: "inv_1",
+        payment_url: "https://checkout.square.site/pay",
+        amount_usd_cents: 1200,
+        provider: "square",
+      }),
+    });
+    const result = await requestCheckout(
+      { plan: "pro", interval: "monthly", method: "card", email: "buyer@example.com" },
+      fetchImpl,
+    );
+    expect(result).toEqual({ ok: true, url: "https://checkout.square.site/pay" });
+    expect(JSON.parse(String(fetchImpl.mock.calls[0][1].body))).toEqual({
+      plan_id: "pro_monthly",
+      email: "buyer@example.com",
+    });
   });
 
   it("uses the neutral unavailable message when the API is down, rejects, or returns no URL", async () => {
