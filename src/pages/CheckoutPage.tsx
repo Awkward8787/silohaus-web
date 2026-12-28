@@ -1,4 +1,3 @@
-import { Heading } from "@astryxdesign/core/Heading";
 import { useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { CHECKOUT_UNAVAILABLE, requestCheckout } from "../lib/checkout";
@@ -58,47 +57,88 @@ export function CheckoutPage() {
   const action = method === "card" ? "Continue to card checkout" : "Continue to Bitcoin checkout";
 
   return (
-    <div className="max-w-xl">
-      <Heading level={1}>Checkout</Heading>
-      <p className="mt-4 text-sh-secondary">
-        {plan === "pro" ? "Pro" : "Business"}, {interval}, {method === "card" ? "card via Square" : "Bitcoin / Lightning"}.
-      </p>
-      <p className="mono mt-3 text-3xl">{price.label}</p>
-      <form className="mt-8 space-y-4" onSubmit={onSubmit} noValidate>
-        <div>
-          <label className="block text-sm" htmlFor="checkout-email">
-            Email
-          </label>
-          <input
-            id="checkout-email"
-            className="mt-1 min-h-11 w-full border border-sh-line bg-sh-surface px-3 text-sh-ink"
-            name="email"
-            type="email"
-            required
-            autoComplete="email"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-          />
+    <div className="space-y-8">
+      <div>
+        <p className="mono text-xs uppercase tracking-wider text-sh-muted">Subscription checkout</p>
+        <h1 className="display-h1 mt-2 text-4xl">Checkout</h1>
+      </div>
+
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+        <div className="rounded-lg border border-sh-line bg-sh-surface p-6 sm:p-8">
+          <form className="space-y-5" onSubmit={onSubmit} noValidate>
+            <div>
+              <label className="block text-sm font-medium text-sh-ink" htmlFor="checkout-email">
+                Email
+              </label>
+              <p className="mt-1 text-xs text-sh-muted">
+                Used to issue and activate your Silohaus desktop license.
+              </p>
+              <input
+                id="checkout-email"
+                className="mt-2 min-h-11 w-full rounded-md border border-sh-line-strong bg-sh-canvas px-3.5 text-sh-ink placeholder:text-sh-muted focus:border-sh-ink"
+                name="email"
+                type="email"
+                placeholder="email@example.com"
+                required
+                autoComplete="email"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+              />
+            </div>
+
+            {emailError ? (
+              <p role="alert" className="rounded-md border border-[#5e2220] bg-[#2e1110] px-3.5 py-2.5 text-sm text-[#ff8a80]">
+                Error: {emailError}
+              </p>
+            ) : null}
+
+            <button
+              type="submit"
+              className="sh-btn-primary w-full sm:w-auto"
+              disabled={pending}
+              aria-disabled={pending}
+            >
+              {pending ? "Connecting to checkout..." : action}
+            </button>
+          </form>
+
+          {message ? (
+            <div role="alert" className="mt-5 rounded-md border border-sh-line-strong bg-sh-surface-2 p-4 text-sm text-sh-ink">
+              <p className="font-medium">Notice</p>
+              <p className="mt-1 text-sh-secondary">
+                {message === CHECKOUT_UNAVAILABLE ? CHECKOUT_UNAVAILABLE : message}
+              </p>
+            </div>
+          ) : null}
+
+          <p className="mt-6 text-sm text-sh-muted">
+            Need a different tier or payment method?{" "}
+            <Link to="/pricing" className="text-sh-link hover:underline">
+              Change plan
+            </Link>
+          </p>
         </div>
-        {emailError ? <p className="text-sm text-sh-secondary">{emailError}</p> : null}
-        <button
-          type="submit"
-          className="inline-flex min-h-11 items-center bg-sh-cobalt px-4 font-medium text-[#0A0C10] disabled:opacity-60"
-          disabled={pending}
-        >
-          {action}
-        </button>
-      </form>
-      {message ? (
-        <p role="alert" className="mt-4 border border-sh-line bg-sh-surface p-4">
-          {message === CHECKOUT_UNAVAILABLE ? CHECKOUT_UNAVAILABLE : message}
-        </p>
-      ) : null}
-      <p className="mt-6 text-sm text-sh-muted">
-        <Link to="/pricing" className="text-sh-link">
-          Change plan
-        </Link>
-      </p>
+
+        <aside className="rounded-lg border border-sh-line bg-sh-surface p-6 sm:p-8 lg:self-start">
+          <p className="mono text-xs uppercase tracking-wider text-sh-muted">Order summary</p>
+          <p className="mt-3 text-lg font-medium text-sh-ink">
+            {plan === "pro" ? "Pro" : "Business"}, {interval},{" "}
+            {method === "card" ? "card via Square" : "Bitcoin / Lightning"}.
+          </p>
+          <p className="mono mt-4 text-3xl font-medium text-sh-ink">{price.label}</p>
+          <ul className="mt-6 space-y-2 border-t border-sh-line pt-5 text-sm text-sh-secondary">
+            <li>{plan === "pro" ? "1 computer activation" : "Up to 5 computer activations"}</li>
+            <li>Unlimited local profiles &amp; proxies</li>
+            <li>macOS &amp; Windows desktop installers included</li>
+            <li>
+              Protected by our{" "}
+              <Link to="/refunds" className="text-sh-link hover:underline">
+                7-day refund policy
+              </Link>
+            </li>
+          </ul>
+        </aside>
+      </div>
     </div>
   );
 }

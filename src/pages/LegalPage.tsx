@@ -1,34 +1,33 @@
-import { Heading } from "@astryxdesign/core/Heading";
-import { legalDoc } from "../content/legal";
-import { CONTACT_EMAIL, CONTACT_MAILTO } from "../lib/contact";
+import { LEGAL_DOCS } from "../content/legal";
+import { NotFoundPage } from "./NotFoundPage";
 import { usePageTitle } from "./usePageTitle";
 
 export function LegalPage({ path }: { path: string }) {
-  const doc = legalDoc(path);
-  usePageTitle(doc.title);
+  const doc = LEGAL_DOCS.find((item) => item.path === path);
+  usePageTitle(doc ? doc.title : "Page not found");
+
+  if (!doc) return <NotFoundPage />;
+
   return (
-    <article className="max-w-3xl">
-      <p className="text-sm text-sh-muted">{doc.kicker}</p>
-      <Heading level={1} className="mt-2">
-        {doc.title}
-      </Heading>
-      <div className="mt-8 space-y-8">
+    <article className="max-w-3xl space-y-8">
+      <header className="border-b border-sh-line pb-6">
+        <p className="mono text-xs uppercase tracking-wider text-sh-muted">Policy &amp; Legal</p>
+        <h1 className="display-h1 mt-2 text-3xl sm:text-4xl">{doc.title}</h1>
+        <p className="mono mt-3 text-xs text-sh-muted">{doc.kicker}</p>
+      </header>
+
+      <div className="space-y-8">
         {doc.sections.map((section) => (
-          <section key={section.heading}>
-            <Heading level={2}>{section.heading}</Heading>
-            <div className="mt-3 space-y-3 text-sh-secondary">
-              {section.paragraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
+          <section key={section.heading} className="space-y-3">
+            <h2 className="text-xl font-medium tracking-tight text-sh-ink">{section.heading}</h2>
+            {section.paragraphs.map((paragraph) => (
+              <p key={paragraph} className="text-sm leading-relaxed text-sh-secondary sm:text-base">
+                {paragraph}
+              </p>
+            ))}
           </section>
         ))}
       </div>
-      <p className="mt-10">
-        <a className="text-sh-link" href={CONTACT_MAILTO}>
-          {CONTACT_EMAIL}
-        </a>
-      </p>
     </article>
   );
 }
