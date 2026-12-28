@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { prefersReducedMotion, useGlide } from "./motion";
 
 type Badge = "live" | "check" | "halt";
 type TabId = "profiles" | "fingerprint" | "api";
@@ -134,12 +135,69 @@ export function ProfileShowcase() {
   const [copied, setCopied] = useState(false);
   const [recheckStatus, setRecheckStatus] = useState("");
   const [canvasMode, setCanvasMode] = useState<"noise" | "strict">("noise");
+  const [gate, setGate] = useState<"idle" | "checking" | "done">("idle");
+  const [typed, setTyped] = useState(0);
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const tableWrapRef = useRef<HTMLDivElement>(null);
+  const gateTimer = useRef<number | undefined>(undefined);
+  const tabGlide = useGlide(tabsRef, '[aria-selected="true"]', [tab]);
+  const [rowBox, setRowBox] = useState({ y: 0, h: 0, ready: false });
+
+  useLayoutEffect(() => {
+    const wrap = tableWrapRef.current;
+    if (!wrap || tab !== "profiles") return;
+    const measure = () => {
+      const rows = wrap.querySelectorAll<HTMLTableRowElement>("tbody tr");
+      const target = rows[selected];
+      if (!target) return;
+      setRowBox({ y: target.offsetTop, h: target.offsetHeight, ready: true });
+    };
+    measure();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
+    ro?.observe(wrap);
+    return () => ro?.disconnect();
+  }, [selected, tab]);
+
+  useEffect(() => () => window.clearTimeout(gateTimer.current), []);
+
+  const responseText = API_EXAMPLES[apiIdx].response;
+  useEffect(() => {
+    if (tab !== "api") return;
+    if (prefersReducedMotion()) {
+      setTyped(responseText.length);
+      return;
+    }
+    setTyped(0);
+    const step = Math.max(2, Math.ceil(responseText.length / 45));
+    const id = window.setInterval(() => {
+      setTyped((n) => {
+        if (n + step >= responseText.length) {
+          window.clearInterval(id);
+          return responseText.length;
+        }
+        return n + step;
+      });
+    }, 18);
+    return () => window.clearInterval(id);
+  }, [tab, apiIdx, responseText]);
 
   const row = ROWS[selected];
   const apiSample = API_EXAMPLES[apiIdx];
 
   function handleRecheck() {
-    setRecheckStatus(`Verified gate for ${row.name}: ${row.badgeLabel}.`);
+    if (gate === "checking") return;
+    window.clearTimeout(gateTimer.current);
+    setRecheckStatus("");
+    if (prefersReducedMotion()) {
+      setGate("done");
+      setRecheckStatus(`Verified gate for ${row.name}: ${row.badgeLabel}.`);
+      return;
+    }
+    setGate("checking");
+    gateTimer.current = window.setTimeout(() => {
+      setGate("done");
+      setRecheckStatus(`Verified gate for ${row.name}: ${row.badgeLabel}.`);
+    }, 900);
   }
 
   async function handleCopyCurl() {
@@ -165,7 +223,13 @@ export function ProfileShowcase() {
           <span className="mono rounded bg-[#242424] px-1.5 py-0.5 text-[11px] text-[#a3a3a3]">v0.1.0</span>
         </div>
 
-        <div role="tablist" aria-label="Workspace preview views" className="flex items-center gap-1 rounded bg-[#0b0b0b] p-0.5">
+        <div role="tablist" aria-label="Workspace preview views" ref={tabsRef} className="app-tabs flex items-center gap-1 rounded bg-[#0b0b0b] p-0.5">
+          <span
+            className="app-tab-pill"
+            aria-hidden="true"
+            data-ready={tabGlide.ready}
+            style={{ width: tabGlide.w, transform: `translate3d(${tabGlide.x}px, 0, 0)` }}
+          />
           {(
             [
               { id: "profiles", label: "Profiles" },
@@ -179,10 +243,8 @@ export function ProfileShowcase() {
               role="tab"
               aria-selected={tab === item.id}
               onClick={() => setTab(item.id)}
-              className={`min-h-8 cursor-pointer rounded px-2.5 text-xs font-medium whitespace-nowrap transition-colors ${
-                tab === item.id
-                  ? "bg-[#262626] text-white"
-                  : "bg-transparent text-[#8f8f8f] hover:text-[#d4d4d4]"
+              className={`app-tab min-h-8 cursor-pointer rounded border-0 px-2.5 text-xs font-medium whitespace-nowrap transition-colors ${
+                tab === item.id ? "text-white" : "bg-transparent text-[#8f8f8f] hover:text-[#d4d4d4]"
               }`}
             >
               {item.label}
@@ -193,8 +255,14 @@ export function ProfileShowcase() {
 
       {/* Tab 1: Profiles table */}
       {tab === "profiles" ? (
-        <div role="tabpanel" aria-label="Profiles">
-          <div className="overflow-x-auto">
+        <div role="tabpanel" aria-label="Profiles" className="panel-enter">
+          <div className="row-glide-wrap overflow-x-auto" ref={tableWrapRef}>
+            <span
+              className="row-glide"
+              aria-hidden="true"
+              data-ready={rowBox.ready}
+              style={{ height: rowBox.h, transform: `translate3d(0, ${rowBox.y}px, 0)` }}
+            />
             <table className="w-full border-collapse text-left text-sm">
               <thead className="border-b border-[#262626] bg-[#141414] text-xs text-[#8f8f8f]">
                 <tr>
@@ -210,9 +278,7 @@ export function ProfileShowcase() {
                   return (
                     <tr
                       key={item.id}
-                      className={`border-b border-[#1f1f1f] transition-colors ${
-                        active ? "bg-[#1b1b1b]" : "hover:bg-[#151515]"
-                      }`}
+                      className={`border-b border-[#1f1f1f] transition-colors ${active ? "" : "hover:bg-[#151515]"}`}
                     >
                       <td className="px-3 py-2.5 sm:px-4">
                         <button
@@ -222,6 +288,8 @@ export function ProfileShowcase() {
                           onClick={() => {
                             setSelected(index);
                             setRecheckStatus("");
+                            setGate("idle");
+                            window.clearTimeout(gateTimer.current);
                           }}
                         >
                           <span className="block whitespace-nowrap">{item.name}</span>
@@ -233,9 +301,14 @@ export function ProfileShowcase() {
                       <td className="mono hidden whitespace-nowrap px-3 py-2.5 text-xs text-[#c4c4c4] sm:table-cell">{item.proxy}</td>
                       <td className="mono whitespace-nowrap px-2.5 py-2.5 text-xs text-[#e5e5e5] sm:px-3">{item.exitIp}</td>
                       <td className="px-3 py-2.5 sm:px-4">
-                        <span className={BADGE_CLASS[item.badge]}>
+                        <span
+                          key={active && gate === "done" ? "done" : "rest"}
+                          className={`${BADGE_CLASS[active && gate === "checking" ? "check" : item.badge]} ${
+                            active && gate === "done" ? "badge-settle" : ""
+                          }`}
+                        >
                           <span className="badge-dot" aria-hidden="true" />
-                          {item.badgeLabel}
+                          {active && gate === "checking" ? "Checking" : item.badgeLabel}
                         </span>
                       </td>
                     </tr>
@@ -245,11 +318,15 @@ export function ProfileShowcase() {
             </table>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 bg-[#141414] px-4 py-3">
-            <p className="min-w-0 flex-1 text-xs leading-relaxed text-[#c4c4c4]">{row.detail}</p>
+          <div className="relative flex flex-wrap items-center justify-between gap-3 bg-[#141414] px-4 py-3">
+            <span className="gate-progress" data-state={gate} aria-hidden="true" />
+            <p className="gate-detail min-w-0 flex-1 text-xs leading-relaxed text-[#c4c4c4]" data-checking={gate === "checking"}>
+              {gate === "checking" ? "Checking IP, DNS, and WebRTC through the profile proxy…" : row.detail}
+            </p>
             <button
               type="button"
               onClick={handleRecheck}
+              aria-disabled={gate === "checking"}
               className="mono min-h-9 shrink-0 cursor-pointer rounded border border-[#3a3a3a] bg-[#1c1c1c] px-3 text-xs text-white transition-colors hover:border-white hover:bg-[#262626]"
             >
               Re-check gate
@@ -263,7 +340,7 @@ export function ProfileShowcase() {
 
       {/* Tab 2: Fingerprint inspector */}
       {tab === "fingerprint" ? (
-        <div role="tabpanel" aria-label="Fingerprint" className="space-y-4 p-4">
+        <div role="tabpanel" aria-label="Fingerprint" className="panel-enter space-y-4 p-4">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#262626] pb-3">
             <div>
               <p className="text-sm font-medium text-white">{row.name}</p>
@@ -323,7 +400,7 @@ export function ProfileShowcase() {
 
       {/* Tab 3: Local REST API */}
       {tab === "api" ? (
-        <div role="tabpanel" aria-label="Local API" className="space-y-3 p-4">
+        <div role="tabpanel" aria-label="Local API" className="panel-enter space-y-3 p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap gap-1.5">
               {API_EXAMPLES.map((item, idx) => (
@@ -363,8 +440,12 @@ export function ProfileShowcase() {
           <pre className="mono overflow-x-auto rounded border border-[#262626] bg-[#0b0b0b] p-3 text-xs leading-relaxed text-[#e5e5e5]">
             <code>{apiSample.curl}</code>
           </pre>
-          <pre className="mono overflow-x-auto rounded border border-[#262626] bg-[#141414] p-3 text-xs leading-relaxed text-[#9ad9ff]">
-            <code>{apiSample.response}</code>
+          <pre className="mono relative overflow-x-auto rounded border border-[#262626] bg-[#141414] p-3 text-xs leading-relaxed text-[#9ad9ff]">
+            <code aria-hidden={typed < responseText.length ? "true" : undefined}>
+              {responseText.slice(0, typed)}
+              {typed < responseText.length ? <span className="type-caret" /> : null}
+            </code>
+            {typed < responseText.length ? <code className="sr-only">{responseText}</code> : null}
           </pre>
           <div role="status" aria-live="polite" className="sr-only">
             {copied ? "Curl command copied to clipboard." : ""}

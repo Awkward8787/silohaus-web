@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Reveal, RollingPrice, Segmented } from "../components/motion";
 import { Link } from "react-router-dom";
 import type { Interval, PayMethod, PlanId } from "../lib/pricing";
 import { quote } from "../lib/pricing";
@@ -57,57 +58,37 @@ export function PricingPage() {
       </div>
 
       <div className="flex flex-wrap items-center gap-4">
-        <div role="group" aria-label="Billing period" className="sh-segment-group">
-          <button
-            type="button"
-            aria-pressed={interval === "monthly"}
-            onClick={() => setInterval("monthly")}
-            className="sh-segment-btn"
-          >
-            Monthly
-          </button>
-          <button
-            type="button"
-            aria-pressed={interval === "annual"}
-            onClick={() => setInterval("annual")}
-            className="sh-segment-btn"
-          >
-            Annual
-          </button>
-        </div>
-
-        <div role="group" aria-label="Payment method" className="sh-segment-group">
-          <button
-            type="button"
-            aria-pressed={method === "card"}
-            onClick={() => setMethod("card")}
-            className="sh-segment-btn"
-          >
-            Card via Square
-          </button>
-          <button
-            type="button"
-            aria-pressed={method === "btc"}
-            onClick={() => setMethod("btc")}
-            className="sh-segment-btn"
-          >
-            Bitcoin / Lightning
-          </button>
-        </div>
-
+        <Segmented
+          label="Billing period"
+          value={interval}
+          onChange={setInterval}
+          options={[
+            { value: "monthly", label: "Monthly" },
+            { value: "annual", label: "Annual" },
+          ]}
+        />
+        <Segmented
+          label="Payment method"
+          value={method}
+          onChange={setMethod}
+          options={[
+            { value: "card", label: "Card via Square" },
+            { value: "btc", label: "Bitcoin / Lightning" },
+          ]}
+        />
         <span className="mono text-xs text-sh-muted">
           {interval === "annual" ? "Annual saves ~20% vs monthly" : "Switch to Annual to save ~20%"}
           {method === "btc" ? " · 10% Bitcoin discount applied" : ""}
         </span>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2">
+      <Reveal className="reveal-stagger grid gap-6 md:grid-cols-2">
         {PLANS.map((plan) => {
           const price = quote(plan.id, interval, method);
           return (
             <article
               key={plan.id}
-              className={`flex flex-col rounded-lg border bg-sh-surface p-6 sm:p-8 ${
+              className={`price-card flex flex-col rounded-lg border bg-sh-surface p-6 sm:p-8 ${
                 plan.highlighted ? "border-sh-line-strong" : "border-sh-line"
               }`}
             >
@@ -125,7 +106,7 @@ export function PricingPage() {
               <p className="mt-2 text-sm text-sh-secondary">{plan.tagline}</p>
 
               <div className="mt-6 border-y border-sh-line py-5">
-                <p className="mono text-4xl font-medium tracking-tight text-sh-ink">{price.label}</p>
+                <p className="mono text-4xl font-medium tracking-tight text-sh-ink"><RollingPrice label={price.label} /></p>
                 <p className="mt-1 text-xs text-sh-muted">
                   Billed {interval === "monthly" ? "every month" : "annually"} via{" "}
                   {method === "card" ? "Square (card)" : "OpenNode (Bitcoin / Lightning)"}
@@ -165,9 +146,9 @@ export function PricingPage() {
             </article>
           );
         })}
-      </div>
+      </Reveal>
 
-      <section className="grid gap-6 rounded-lg border border-sh-line bg-sh-surface p-6 sm:grid-cols-3">
+      <Reveal as="section" className="reveal-stagger grid gap-6 rounded-lg border border-sh-line bg-sh-surface p-6 sm:grid-cols-3">
         <div>
           <h3 className="text-sm font-medium text-sh-ink">7-day refund policy</h3>
           <p className="mt-1.5 text-sm text-sh-secondary">
@@ -191,7 +172,7 @@ export function PricingPage() {
             Sign in inside the desktop app with your subscription email. Licenses are signed with Ed25519 keys.
           </p>
         </div>
-      </section>
+      </Reveal>
     </div>
   );
 }

@@ -528,3 +528,396 @@ html[data-theme="light"] .badge-halt .badge-dot {
     transform: none;
   }
 }
+
+
+/* ======================================================================
+   Motion layer — sleek entrances, scroll reveals, gliding indicators.
+   Transform / opacity (/ filter blur <= 8px) only. Reduced motion: opacity only.
+   ====================================================================== */
+:root {
+  --ease-sleek: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Hero entrance: heading lines rise out of a clip with blur, then copy, CTAs, meta, preview */
+.hero-line {
+  display: block;
+  overflow: clip;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+.hero-line > span {
+  display: block;
+}
+
+@keyframes hero-line-in {
+  from { opacity: 0; transform: translate3d(0, 105%, 0); filter: blur(8px); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+}
+@keyframes hero-fade-up {
+  from { opacity: 0; transform: translate3d(0, 14px, 0); filter: blur(4px); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+}
+@keyframes hero-frame-in {
+  from { opacity: 0; transform: perspective(1400px) translate3d(0, 36px, 0) rotateX(7deg) scale(0.965); }
+  to { opacity: 1; transform: perspective(1400px) translate3d(0, 0, 0) rotateX(0deg) scale(1); }
+}
+@keyframes route-in {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-line > span {
+    animation: hero-line-in 760ms var(--ease-sleek) both;
+    animation-delay: calc(80ms + var(--i, 0) * 90ms);
+  }
+  .hero-fade {
+    animation: hero-fade-up 680ms var(--ease-sleek) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .hero-frame {
+    transform-origin: 50% 100%;
+    animation: hero-frame-in 900ms var(--ease-sleek) both;
+    animation-delay: 320ms;
+  }
+  .route-enter {
+    animation: route-in 360ms var(--ease-sleek) both;
+  }
+}
+
+/* Scroll reveals (once) */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 700ms var(--ease-sleek),
+    transform 700ms var(--ease-sleek);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal[data-revealed="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+.reveal-stagger > * {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity 640ms var(--ease-sleek),
+    transform 640ms var(--ease-sleek);
+}
+.reveal-stagger[data-revealed="true"] > * {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+.reveal-stagger[data-revealed="true"] > *:nth-child(1) { transition-delay: 60ms; }
+.reveal-stagger[data-revealed="true"] > *:nth-child(2) { transition-delay: 120ms; }
+.reveal-stagger[data-revealed="true"] > *:nth-child(3) { transition-delay: 180ms; }
+.reveal-stagger[data-revealed="true"] > *:nth-child(4) { transition-delay: 240ms; }
+.reveal-stagger[data-revealed="true"] > *:nth-child(5) { transition-delay: 300ms; }
+.reveal-stagger[data-revealed="true"] > *:nth-child(n + 6) { transition-delay: 340ms; }
+
+/* Hero spotlight + hairline dot field (neutral, very subtle) */
+.sh-hero-spot {
+  position: absolute;
+  inset: -4rem -50vw 0 -50vw;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 500ms var(--ease-sleek);
+  background: radial-gradient(
+    520px circle at calc(var(--mx, 50%) + 50vw) calc(var(--my, 20%) + 4rem),
+    var(--sh-spot),
+    transparent 70%
+  );
+}
+.sh-hero-wrap[data-spot="on"] .sh-hero-spot { opacity: 1; }
+html[data-theme="dark"] { --sh-spot: rgba(255, 255, 255, 0.055); --sh-dots: rgba(255, 255, 255, 0.09); }
+html[data-theme="light"] { --sh-spot: rgba(11, 11, 11, 0.05); --sh-dots: rgba(11, 11, 11, 0.1); }
+
+.sh-hero-dots {
+  position: absolute;
+  inset: -4rem -50vw -2rem -50vw;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(var(--sh-dots) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 0%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 0%, transparent 75%);
+}
+
+/* Scroll-aware header */
+.sh-header {
+  transition:
+    background-color 300ms var(--ease-sleek),
+    border-color 300ms var(--ease-sleek),
+    box-shadow 300ms var(--ease-sleek);
+  border-bottom-color: transparent;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.sh-header[data-scrolled="true"] {
+  background: var(--sh-header-bg);
+  border-bottom-color: var(--sh-line);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  backdrop-filter: blur(14px) saturate(1.1);
+}
+.sh-header-inner {
+  transition: padding 300ms var(--ease-sleek);
+}
+.sh-header[data-scrolled="true"] .sh-header-inner {
+  padding-top: 0.3rem;
+  padding-bottom: 0.3rem;
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .sh-header[data-scrolled="true"] {
+    background: var(--sh-canvas);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Mobile drawer: smooth height + staggered links */
+.mobile-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 320ms var(--ease-sleek);
+}
+.mobile-drawer[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.mobile-drawer-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+.mobile-drawer[data-open="true"] .mobile-drawer-inner > nav > * {
+  animation: hero-fade-up 360ms var(--ease-sleek) both;
+}
+.mobile-drawer[data-open="true"] .mobile-drawer-inner > nav > *:nth-child(2) { animation-delay: 30ms; }
+.mobile-drawer[data-open="true"] .mobile-drawer-inner > nav > *:nth-child(3) { animation-delay: 60ms; }
+.mobile-drawer[data-open="true"] .mobile-drawer-inner > nav > *:nth-child(n + 4) { animation-delay: 90ms; }
+
+/* Primary CTA sheen */
+@layer components {
+  .sh-btn-primary {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+}
+.sh-btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    rgba(255, 255, 255, 0) 30%,
+    rgba(255, 255, 255, 0.14) 42%,
+    rgba(255, 255, 255, 0.38) 50%,
+    rgba(255, 255, 255, 0.14) 58%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  transform: translate3d(-120%, 0, 0);
+  transition: transform 700ms var(--ease-sleek);
+}
+@media (hover: hover) and (pointer: fine) {
+  .sh-btn-primary:hover::after,
+  .sh-btn-primary:focus-visible::after {
+    transform: translate3d(120%, 0, 0);
+  }
+}
+.sh-btn-secondary {
+  transition:
+    background-color var(--mi-fast) var(--ease-out),
+    color var(--mi-fast) var(--ease-out),
+    border-color var(--mi-fast) var(--ease-out),
+    transform 120ms var(--ease-out);
+}
+
+/* Gliding segmented indicator */
+.sh-segment-group { position: relative; }
+.sh-segment-pill {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  border-radius: 4px;
+  background: var(--sh-elevated);
+  opacity: 0;
+  transition:
+    transform 300ms var(--ease-in-out),
+    width 300ms var(--ease-in-out),
+    opacity 160ms var(--ease-out);
+  pointer-events: none;
+}
+.sh-segment-pill[data-ready="true"] { opacity: 1; }
+.sh-segment-btn[aria-pressed="true"],
+.sh-segment-btn[aria-selected="true"] {
+  background: transparent;
+}
+
+/* Preview tab indicator (dark app chrome) */
+.app-tabs { position: relative; }
+.app-tab-pill {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 0;
+  border-radius: 4px;
+  background: #2a2a2a;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 320ms var(--ease-in-out),
+    width 320ms var(--ease-in-out),
+    opacity 160ms var(--ease-out);
+}
+.app-tab-pill[data-ready="true"] { opacity: 1; }
+.app-tab { position: relative; z-index: 1; }
+
+@keyframes panel-in {
+  from { opacity: 0; transform: translate3d(0, 8px, 0); filter: blur(3px); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+}
+.panel-enter {
+  animation: panel-in 320ms var(--ease-sleek) both;
+}
+
+/* Row selection highlight that glides */
+.row-glide-wrap { position: relative; }
+.row-glide {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  background: #1b1b1b;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    transform 340ms var(--ease-in-out),
+    height 340ms var(--ease-in-out),
+    opacity 160ms var(--ease-out);
+}
+.row-glide[data-ready="true"] { opacity: 1; }
+.row-glide-wrap table { position: relative; z-index: 1; }
+
+/* Launch-gate re-check progress */
+.gate-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: #d4d4d4;
+  opacity: 0;
+}
+.gate-progress[data-state="checking"] {
+  opacity: 1;
+  animation: gate-scan 900ms linear forwards;
+}
+.gate-progress[data-state="done"] {
+  opacity: 0;
+  transform: scaleX(1);
+  transition: opacity 300ms var(--ease-out);
+}
+@keyframes gate-scan {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes badge-settle {
+  from { opacity: 0.35; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+.badge-settle { animation: badge-settle 320ms var(--ease-sleek) both; }
+.gate-detail { transition: opacity 220ms var(--ease-out); }
+.gate-detail[data-checking="true"] { opacity: 0.55; }
+
+/* Streamed JSON caret */
+.type-caret {
+  display: inline-block;
+  width: 0.5em;
+  height: 1em;
+  margin-left: 1px;
+  vertical-align: -0.15em;
+  background: currentColor;
+  opacity: 0.8;
+}
+
+/* Pricing card hover lift + border highlight */
+.price-card {
+  position: relative;
+  transition:
+    transform 260ms var(--ease-sleek),
+    border-color 260ms var(--ease-sleek),
+    box-shadow 260ms var(--ease-sleek);
+}
+@media (hover: hover) and (pointer: fine) {
+  .price-card:hover {
+    transform: translate3d(0, -4px, 0);
+    border-color: var(--sh-line-strong);
+    box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.7);
+  }
+  html[data-theme="light"] .price-card:hover {
+    box-shadow: 0 18px 40px -26px rgba(11, 11, 11, 0.35);
+  }
+}
+
+/* Rolling price digits */
+.roll-price { display: inline-flex; }
+.roll-price-visual { display: inline-flex; align-items: baseline; }
+.roll-digit {
+  display: inline-block;
+  height: 1em;
+  line-height: 1;
+  overflow: hidden;
+}
+.roll-strip {
+  display: flex;
+  flex-direction: column;
+  transition: transform 520ms var(--ease-sleek);
+}
+.roll-cell { display: block; height: 1em; line-height: 1; }
+.roll-char { display: inline-block; line-height: 1; }
+.roll-price { line-height: 1; }
+
+/* Accordion height */
+.acc-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 320ms var(--ease-sleek);
+}
+.acc-item[data-open="true"] .acc-panel {
+  grid-template-rows: 1fr;
+}
+.acc-panel-inner {
+  overflow: hidden;
+  min-height: 0;
+  opacity: 0;
+  transition: opacity 240ms var(--ease-out);
+}
+.acc-item[data-open="true"] .acc-panel-inner {
+  opacity: 1;
+  transition-delay: 60ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-stagger > * {
+    transform: none;
+    transition-delay: 0ms !important;
+  }
+  .hero-frame,
+  .hero-line > span,
+  .hero-fade {
+    filter: none;
+    transform: none;
+  }
+  .sh-hero-spot { display: none; }
+  .sh-btn-primary::after { display: none; }
+  .roll-strip { transition: none; }
+}

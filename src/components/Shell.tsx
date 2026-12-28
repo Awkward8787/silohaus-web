@@ -24,6 +24,28 @@ export function Shell({ children }: { children: ReactNode }) {
   const [legalOpen, setLegalOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const legalRef = useRef<HTMLDivElement>(null);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    let raf = 0;
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        setScrolled(window.scrollY > 8);
+      });
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (typeof window.scrollTo === "function") window.scrollTo(0, 0);
+  }, [location.pathname]);
 
   useEffect(() => {
     setLegalOpen(false);
@@ -56,8 +78,8 @@ export function Shell({ children }: { children: ReactNode }) {
         Skip to content
       </a>
 
-      <header className="sh-header sticky top-0 z-40 border-b border-sh-line">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
+      <header className="sh-header sticky top-0 z-40 border-b" data-scrolled={scrolled}>
+        <div className="sh-header-inner mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
           <div className="flex items-center gap-6">
             <Link
               to="/"
@@ -190,8 +212,9 @@ export function Shell({ children }: { children: ReactNode }) {
           </div>
         </div>
 
-        {mobileOpen ? (
-          <div className="border-t border-sh-line bg-sh-surface px-4 py-4 md:hidden">
+        <div className="mobile-drawer md:hidden" data-open={mobileOpen} inert={!mobileOpen}>
+          <div className="mobile-drawer-inner">
+          <div className="border-t border-sh-line bg-sh-surface px-4 py-4">
             <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
               {NAV_LINKS.map((item) => (
                 <Link
@@ -219,11 +242,14 @@ export function Shell({ children }: { children: ReactNode }) {
               </Link>
             </nav>
           </div>
-        ) : null}
+          </div>
+        </div>
       </header>
 
       <main id="main-content" className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6 sm:py-14">
-        {children}
+        <div key={location.pathname} className="route-enter">
+          {children}
+        </div>
       </main>
 
       <footer className="mt-16 border-t border-sh-line bg-sh-surface">

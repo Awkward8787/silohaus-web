@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { AccordionItem } from "../components/motion";
 import { API_ROUTES, FAQS } from "../content/site";
 import { CONTACT_EMAIL, CONTACT_MAILTO } from "../lib/contact";
 import { usePageTitle } from "./usePageTitle";
@@ -108,34 +109,14 @@ export function DocsPage() {
           {FAQS.map((faq, idx) => {
             const expanded = openFaq === idx;
             return (
-              <article key={faq.question}>
-                <button
-                  type="button"
-                  aria-expanded={expanded}
-                  onClick={() => setOpenFaq(expanded ? null : idx)}
-                  className="flex min-h-14 w-full cursor-pointer items-center justify-between gap-4 border-0 bg-transparent py-4 text-left text-base font-medium text-sh-ink"
-                >
-                  <span>{faq.question}</span>
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 18 18"
-                    fill="none"
-                    aria-hidden="true"
-                    className="mi-plus-icon shrink-0 text-sh-muted"
-                  >
-                    <path
-                      d="M9 3.5V14.5M3.5 9H14.5"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </button>
-                {expanded ? (
-                  <p className="pb-5 pr-8 text-sm leading-relaxed text-sh-secondary">{faq.answer}</p>
-                ) : null}
-              </article>
+              <AccordionItem
+                key={faq.question}
+                as="article"
+                question={faq.question}
+                answer={faq.answer}
+                expanded={expanded}
+                onToggle={() => setOpenFaq(expanded ? null : idx)}
+              />
             );
           })}
         </div>

@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
+import { AccordionItem, Reveal, RollingPrice, Segmented, useSpotlight } from "../components/motion";
 import { ProfileShowcase } from "../components/ProfileShowcase";
 import { COMPARE_ROWS, FAQS, FEATURES, OCTO_SOURCE } from "../content/site";
 import type { Interval, PayMethod } from "../lib/pricing";
@@ -13,6 +14,8 @@ export function HomePage() {
   const [interval, setInterval] = useState<Interval>("monthly");
   const [method, setMethod] = useState<PayMethod>("card");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const heroRef = useRef<HTMLElement>(null);
+  useSpotlight(heroRef);
 
   const proQuote = quote("pro", interval, method);
   const businessQuote = quote("business", interval, method);
@@ -31,7 +34,9 @@ export function HomePage() {
       </svg>
 
       {/* 1. Hero Section */}
-      <section className="sh-hero-wrap pt-2 sm:pt-6">
+      <section ref={heroRef} className="sh-hero-wrap pt-2 sm:pt-6">
+        <div className="sh-hero-dots" aria-hidden="true" />
+        <div className="sh-hero-spot" aria-hidden="true" />
         <div className="sh-hero-bg" aria-hidden="true">
           <div
             className="h-full w-full opacity-70"
@@ -42,16 +47,24 @@ export function HomePage() {
         <div className="grid min-w-0 items-start gap-10 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-12">
           <div className="min-w-0">
             <h1 className="display-h1 max-w-xl text-4xl sm:text-5xl lg:text-[3.35rem]">
-              Silohaus keeps every profile on your machine.
+              <span className="hero-line" style={{ "--i": 0 } as CSSProperties}>
+                <span>Silohaus keeps every</span>
+              </span>{" "}
+              <span className="hero-line" style={{ "--i": 1 } as CSSProperties}>
+                <span>profile on your</span>
+              </span>{" "}
+              <span className="hero-line" style={{ "--i": 2 } as CSSProperties}>
+                <span>machine.</span>
+              </span>
             </h1>
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-sh-secondary sm:text-lg">
+            <p className="hero-fade mt-5 max-w-xl text-base leading-relaxed text-sh-secondary sm:text-lg" style={{ "--d": "300ms" } as CSSProperties}>
               A local-first isolated multi-profile browser for Mac and Windows. Run unlimited local profiles and
               proxies on Chromium 148, enforced by a fail-closed IP, DNS, and WebRTC launch gate and local encrypted
               storage.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="hero-fade mt-8 flex flex-wrap items-center gap-3" style={{ "--d": "400ms" } as CSSProperties}>
               <Link to="/pricing" className="sh-btn-primary">
                 <span>View Plans</span>
                 <span className="mi-arrow-slot" aria-hidden="true">
@@ -81,7 +94,7 @@ export function HomePage() {
               </Link>
             </div>
 
-            <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-sh-line pt-6 sm:grid-cols-3">
+            <dl className="hero-fade mt-10 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-sh-line pt-6 sm:grid-cols-3" style={{ "--d": "500ms" } as CSSProperties}>
               <div>
                 <dt className="mono text-[11px] uppercase tracking-wider text-sh-muted">Engine</dt>
                 <dd className="mono mt-1 text-sm text-sh-ink">Chromium 148</dd>
@@ -97,12 +110,14 @@ export function HomePage() {
             </dl>
           </div>
 
-          <ProfileShowcase />
+          <div className="hero-frame min-w-0">
+            <ProfileShowcase />
+          </div>
         </div>
       </section>
 
       {/* 2. Asymmetric Architecture Split — What the app actually does */}
-      <section id="features" className="grid min-w-0 gap-10 border-t border-sh-line pt-14 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-14">
+      <Reveal as="section" id="features" className="grid min-w-0 gap-10 border-t border-sh-line pt-14 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-14">
         <div className="min-w-0 lg:sticky lg:top-24 lg:self-start">
           <p className="mono text-xs uppercase tracking-wider text-sh-muted">Architecture</p>
           <h2 className="section-h2 mt-2 text-3xl sm:text-4xl">What the app actually does</h2>
@@ -119,7 +134,7 @@ export function HomePage() {
           </div>
         </div>
 
-        <ol className="min-w-0 divide-y divide-sh-line border-y border-sh-line">
+        <Reveal as="ol" className="reveal-stagger min-w-0 divide-y divide-sh-line border-y border-sh-line">
           {FEATURES.map((feature, index) => (
             <li key={feature.title} className="grid gap-3 py-6 sm:grid-cols-[3.5rem_minmax(0,1fr)] sm:gap-6">
               <span className="mono text-sm text-sh-muted">{String(index + 1).padStart(2, "0")}</span>
@@ -129,11 +144,11 @@ export function HomePage() {
               </div>
             </li>
           ))}
-        </ol>
-      </section>
+        </Reveal>
+      </Reveal>
 
       {/* 3. Comparison Matrix — Silohaus vs. Octo Browser */}
-      <section className="border-t border-sh-line pt-14">
+      <Reveal as="section" className="border-t border-sh-line pt-14">
         <div className="max-w-3xl">
           <p className="mono text-xs uppercase tracking-wider text-sh-muted">Published limits</p>
           <h2 className="section-h2 mt-2 text-3xl sm:text-4xl">Silohaus and Octo Browser</h2>
@@ -170,10 +185,10 @@ export function HomePage() {
           </table>
         </div>
         <p className="mt-3 text-xs leading-relaxed text-sh-muted">{OCTO_SOURCE}</p>
-      </section>
+      </Reveal>
 
       {/* 4. Inline Transparent Pricing Preview */}
-      <section className="border-t border-sh-line pt-14">
+      <Reveal as="section" className="border-t border-sh-line pt-14">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-xl">
             <p className="mono text-xs uppercase tracking-wider text-sh-muted">Paid subscriptions only</p>
@@ -185,52 +200,34 @@ export function HomePage() {
           </div>
 
           <div className="flex flex-wrap gap-3">
-            <div role="group" aria-label="Homepage billing period" className="sh-segment-group">
-              <button
-                type="button"
-                aria-pressed={interval === "monthly"}
-                onClick={() => setInterval("monthly")}
-                className="sh-segment-btn"
-              >
-                Monthly
-              </button>
-              <button
-                type="button"
-                aria-pressed={interval === "annual"}
-                onClick={() => setInterval("annual")}
-                className="sh-segment-btn"
-              >
-                Annual
-              </button>
-            </div>
-            <div role="group" aria-label="Homepage payment method" className="sh-segment-group">
-              <button
-                type="button"
-                aria-pressed={method === "card"}
-                onClick={() => setMethod("card")}
-                className="sh-segment-btn"
-              >
-                Card
-              </button>
-              <button
-                type="button"
-                aria-pressed={method === "btc"}
-                onClick={() => setMethod("btc")}
-                className="sh-segment-btn"
-              >
-                Bitcoin (-10%)
-              </button>
-            </div>
+            <Segmented
+              label="Homepage billing period"
+              value={interval}
+              onChange={setInterval}
+              options={[
+                { value: "monthly", label: "Monthly" },
+                { value: "annual", label: "Annual" },
+              ]}
+            />
+            <Segmented
+              label="Homepage payment method"
+              value={method}
+              onChange={setMethod}
+              options={[
+                { value: "card", label: "Card" },
+                { value: "btc", label: "Bitcoin (-10%)" },
+              ]}
+            />
           </div>
         </div>
 
-        <div className="mt-8 grid gap-5 md:grid-cols-2">
-          <article className="flex flex-col rounded-lg border border-sh-line bg-sh-surface p-6">
+        <Reveal className="reveal-stagger mt-8 grid gap-5 md:grid-cols-2">
+          <article className="price-card flex flex-col rounded-lg border border-sh-line bg-sh-surface p-6">
             <div className="flex items-baseline justify-between gap-4">
               <h3 className="text-xl font-medium text-sh-ink">Pro</h3>
               <span className="mono text-xs text-sh-muted">1 computer</span>
             </div>
-            <p className="mono mt-4 text-3xl font-medium text-sh-ink">{proQuote.label}</p>
+            <p className="mono mt-4 text-3xl font-medium text-sh-ink"><RollingPrice label={proQuote.label} /></p>
             <p className="mt-2 text-sm text-sh-secondary">
               Unlimited local profiles and proxies, Mac and Windows apps, Local REST API, and updates while active.
             </p>
@@ -244,14 +241,14 @@ export function HomePage() {
             </div>
           </article>
 
-          <article className="flex flex-col rounded-lg border border-sh-line-strong bg-sh-surface p-6">
+          <article className="price-card flex flex-col rounded-lg border border-sh-line-strong bg-sh-surface p-6">
             <div className="flex items-baseline justify-between gap-4">
               <h3 className="text-xl font-medium text-sh-ink">Business</h3>
               <span className="mono rounded bg-sh-surface-2 px-2 py-0.5 text-xs text-sh-ink">
                 Up to 5 computers
               </span>
             </div>
-            <p className="mono mt-4 text-3xl font-medium text-sh-ink">{businessQuote.label}</p>
+            <p className="mono mt-4 text-3xl font-medium text-sh-ink"><RollingPrice label={businessQuote.label} /></p>
             <p className="mt-2 text-sm text-sh-secondary">
               Everything in Pro across up to 5 machines, priority email support, and commercial license for client and
               agency work.
@@ -265,11 +262,11 @@ export function HomePage() {
               </Link>
             </div>
           </article>
-        </div>
-      </section>
+        </Reveal>
+      </Reveal>
 
       {/* 5. Compact FAQ Accordion */}
-      <section className="grid min-w-0 gap-10 border-t border-sh-line pt-14 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)]">
+      <Reveal as="section" className="grid min-w-0 gap-10 border-t border-sh-line pt-14 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)]">
         <div>
           <p className="mono text-xs uppercase tracking-wider text-sh-muted">Common questions</p>
           <h2 className="section-h2 mt-2 text-3xl">Straight answers</h2>
@@ -285,38 +282,17 @@ export function HomePage() {
           {HOME_FAQS.map((faq, idx) => {
             const expanded = openFaq === idx;
             return (
-              <div key={faq.question}>
-                <button
-                  type="button"
-                  aria-expanded={expanded}
-                  onClick={() => setOpenFaq(expanded ? null : idx)}
-                  className="flex min-h-14 w-full cursor-pointer items-center justify-between gap-4 border-0 bg-transparent py-4 text-left text-base font-medium text-sh-ink"
-                >
-                  <span>{faq.question}</span>
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 18 18"
-                    fill="none"
-                    aria-hidden="true"
-                    className="mi-plus-icon shrink-0 text-sh-muted"
-                  >
-                    <path
-                      d="M9 3.5V14.5M3.5 9H14.5"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </button>
-                {expanded ? (
-                  <p className="pb-5 pr-8 text-sm leading-relaxed text-sh-secondary">{faq.answer}</p>
-                ) : null}
-              </div>
+              <AccordionItem
+                key={faq.question}
+                question={faq.question}
+                answer={faq.answer}
+                expanded={expanded}
+                onToggle={() => setOpenFaq(expanded ? null : idx)}
+              />
             );
           })}
         </div>
-      </section>
+      </Reveal>
     </div>
   );
 }
