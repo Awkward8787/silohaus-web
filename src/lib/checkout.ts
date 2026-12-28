@@ -19,7 +19,8 @@ export function apiBase(): string {
 }
 
 function checkoutUrl(data: Record<string, unknown>): string | null {
-  for (const key of ["url", "checkoutUrl", "checkout_url"] as const) {
+  // silohaus-license returns the hosted checkout link as payment_url.
+  for (const key of ["payment_url", "url", "checkoutUrl", "checkout_url"] as const) {
     const value = data[key];
     if (typeof value === "string" && value.length > 0) return value;
   }
@@ -35,9 +36,9 @@ export async function requestCheckout(
     const response = await fetchImpl(`${apiBase()}${path}`, {
       method: "POST",
       headers: { "content-type": "application/json", accept: "application/json" },
+      // silohaus-license expects { email, plan_id } with plan_id like "pro_monthly".
       body: JSON.stringify({
-        plan: input.plan,
-        interval: input.interval,
+        plan_id: `${input.plan}_${input.interval}`,
         email: input.email,
       }),
     });
