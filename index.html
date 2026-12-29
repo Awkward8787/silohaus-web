@@ -1,7 +1,15 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-scheme="aurora">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      try {
+        var scheme = new URLSearchParams(location.search).get("scheme");
+        if (scheme === "aurora" || scheme === "ember" || scheme === "glacier") {
+          document.documentElement.setAttribute("data-scheme", scheme);
+        }
+      } catch (e) {}
+    </script>
     <script>
       try {
         var theme = localStorage.getItem("silohaus-theme");
@@ -36,7 +44,7 @@
       content="Unlimited local Chromium 148 profiles and proxies for Mac and Windows, with a fail-closed IP, DNS, and WebRTC launch gate."
     />
     <meta name="twitter:image" content="https://silohaus.online/og.png" />
-    <meta name="theme-color" content="#0b0b0b" />
+    <meta name="theme-color" content="#060814" />
   </head>
   <body>
     <div id="root"></div>

@@ -1086,3 +1086,363 @@ html[data-theme="light"] .brand-mark-wrap::after {
   78% { opacity: 0.85; }
   100% { --beam-angle: 360deg; opacity: 0; }
 }
+
+/* ======================================================================
+   Gradient schemes — switch with html[data-scheme="aurora|ember|glacier"].
+   Default (no attribute, or "aurora"): Midnight Aurora.
+   Each scheme defines dark tokens, then a light-theme variant.
+   Grounded in the design library: Stripe's atmospheric mesh over deep navy ink,
+   Linear's near-black canvas and single lavender accent, Raycast's inky chrome.
+   ====================================================================== */
+
+:root,
+html[data-scheme="aurora"] {
+  color-scheme: dark;
+}
+html[data-scheme="aurora"],
+html[data-scheme="aurora"][data-theme="dark"] {
+  --sh-canvas: #060814;
+  --sh-surface: #0c1020;
+  --sh-surface-2: #121830;
+  --sh-elevated: #1a2140;
+  --sh-line: #1f2744;
+  --sh-line-strong: #34406a;
+  --sh-ink: #f3f5fc;
+  --sh-secondary: #bcc4dc;
+  --sh-muted: #8d97b8;
+  --sh-link: #7fd8ff;
+  --sh-accent: #6f7dff;
+  --sh-accent-ink: #060814;
+  --sh-electric: #3b4bd8;
+  --sh-focus: #8fdcff;
+  --sh-header-bg: rgba(6, 8, 20, 0.82);
+  --sh-shadow-frame: 0 30px 80px rgba(3, 5, 16, 0.75), 0 0 0 1px rgba(140, 160, 255, 0.06), 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+  --sh-shadow-menu: 0 18px 44px rgba(2, 4, 14, 0.7);
+  --sh-g1: #3fe0c5;
+  --sh-g2: #6c7bff;
+  --sh-g3: #a779ff;
+  --sh-grad-brand: linear-gradient(115deg, #3fe0c5 0%, #4fc9dc 18%, #6c7bff 52%, #8a74ff 78%, #a779ff 100%);
+  --sh-grad-text: linear-gradient(100deg, #ffffff 0%, #e8fbf7 22%, #8feeda 42%, #9fb0ff 68%, #b79cff 86%, #d3c2ff 100%);
+  --sh-grad-cta: linear-gradient(135deg, #7df0dc 0%, #8fb4ff 48%, #b39cff 100%);
+  --sh-grad-cta-hover: linear-gradient(135deg, #9af5e5 0%, #a8c4ff 48%, #c6b4ff 100%);
+  --sh-cta-ink: #070a1c;
+  --sh-grad-border: linear-gradient(135deg, rgba(63, 224, 197, 0.85), rgba(108, 123, 255, 0.7) 50%, rgba(167, 121, 255, 0.85));
+  --sh-grad-rule: linear-gradient(90deg, transparent 0%, rgba(63, 224, 197, 0.55) 22%, rgba(108, 123, 255, 0.6) 52%, rgba(167, 121, 255, 0.5) 80%, transparent 100%);
+  --sh-aurora-1: rgba(45, 212, 191, 0.30);
+  --sh-aurora-2: rgba(91, 108, 255, 0.38);
+  --sh-aurora-3: rgba(139, 92, 246, 0.30);
+  --sh-aurora-4: rgba(56, 189, 248, 0.16);
+  --sh-logo-accent: #5fe3cf;
+  --sh-logo-accent-2: #8f86ff;
+  --sh-beam-1: rgb(63, 224, 197);
+  --sh-beam-2: rgb(108, 123, 255);
+  --sh-beam-3: rgb(167, 121, 255);
+  --sh-beam-logo: #8ff3e3;
+  --sh-spot: rgba(150, 170, 255, 0.10);
+  --sh-dots: rgba(170, 190, 255, 0.12);
+}
+html[data-scheme="aurora"][data-theme="light"] {
+  --sh-canvas: #f6f7fc;
+  --sh-surface: #ffffff;
+  --sh-surface-2: #eef0f9;
+  --sh-elevated: #e4e7f5;
+  --sh-line: #dfe3f0;
+  --sh-line-strong: #b9c0d8;
+  --sh-ink: #0b0f24;
+  --sh-secondary: #343b5c;
+  --sh-muted: #565e80;
+  --sh-link: #1d4ed8;
+  --sh-accent: #4453d6;
+  --sh-accent-ink: #ffffff;
+  --sh-electric: #2f3cb8;
+  --sh-focus: #3b4bd8;
+  --sh-header-bg: rgba(246, 247, 252, 0.86);
+  --sh-shadow-frame: 0 24px 60px rgba(20, 26, 70, 0.14), 0 1px 2px rgba(20, 26, 70, 0.06);
+  --sh-shadow-menu: 0 14px 32px rgba(20, 26, 70, 0.14);
+  --sh-grad-text: linear-gradient(100deg, #0b0f24 0%, #16204a 34%, #0f6f68 62%, #3a3fb0 84%, #5b3fb0 100%);
+  --sh-grad-cta: linear-gradient(135deg, #0f766e 0%, #3b4bd8 52%, #6d3fd1 100%);
+  --sh-grad-cta-hover: linear-gradient(135deg, #115e59 0%, #303eb8 52%, #5b32b5 100%);
+  --sh-cta-ink: #ffffff;
+  --sh-aurora-1: rgba(45, 212, 191, 0.26);
+  --sh-aurora-2: rgba(99, 102, 241, 0.22);
+  --sh-aurora-3: rgba(139, 92, 246, 0.18);
+  --sh-aurora-4: rgba(56, 189, 248, 0.16);
+  --sh-logo-accent: #0f8f80;
+  --sh-logo-accent-2: #5b4bd6;
+  --sh-beam-logo: #0f766e;
+  --sh-spot: rgba(70, 80, 180, 0.08);
+  --sh-dots: rgba(40, 50, 120, 0.12);
+}
+
+html[data-scheme="ember"],
+html[data-scheme="ember"][data-theme="dark"] {
+  --sh-canvas: #0b0908;
+  --sh-surface: #141110;
+  --sh-surface-2: #1c1815;
+  --sh-elevated: #262019;
+  --sh-line: #2a2420;
+  --sh-line-strong: #463c33;
+  --sh-ink: #faf6f1;
+  --sh-secondary: #d2c6b9;
+  --sh-muted: #a3958a;
+  --sh-link: #f0c48a;
+  --sh-accent: #d99a62;
+  --sh-accent-ink: #0b0908;
+  --sh-electric: #b8733f;
+  --sh-focus: #f0c48a;
+  --sh-header-bg: rgba(11, 9, 8, 0.84);
+  --sh-shadow-frame: 0 30px 80px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(230, 180, 130, 0.06), 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+  --sh-shadow-menu: 0 18px 44px rgba(0, 0, 0, 0.7);
+  --sh-g1: #c87a45;
+  --sh-g2: #e8b46e;
+  --sh-g3: #e9b3a4;
+  --sh-grad-brand: linear-gradient(115deg, #b86a3a 0%, #d08f52 22%, #e8b46e 52%, #ecc39a 76%, #e9b3a4 100%);
+  --sh-grad-text: linear-gradient(100deg, #fffaf4 0%, #f8e3c8 26%, #f0c080 48%, #e6a07e 74%, #f0bfb0 100%);
+  --sh-grad-cta: linear-gradient(135deg, #f3d3ad 0%, #e2a86c 46%, #d98f78 100%);
+  --sh-grad-cta-hover: linear-gradient(135deg, #f8e0c2 0%, #eab982 46%, #e4a28c 100%);
+  --sh-cta-ink: #1a0f08;
+  --sh-grad-border: linear-gradient(135deg, rgba(200, 122, 69, 0.9), rgba(232, 180, 110, 0.75) 50%, rgba(233, 179, 164, 0.85));
+  --sh-grad-rule: linear-gradient(90deg, transparent 0%, rgba(200, 122, 69, 0.55) 22%, rgba(232, 180, 110, 0.6) 52%, rgba(233, 179, 164, 0.5) 80%, transparent 100%);
+  --sh-aurora-1: rgba(200, 122, 69, 0.30);
+  --sh-aurora-2: rgba(232, 180, 110, 0.24);
+  --sh-aurora-3: rgba(214, 120, 104, 0.22);
+  --sh-aurora-4: rgba(160, 84, 48, 0.18);
+  --sh-logo-accent: #e8b46e;
+  --sh-logo-accent-2: #d98f78;
+  --sh-beam-1: rgb(200, 122, 69);
+  --sh-beam-2: rgb(240, 196, 138);
+  --sh-beam-3: rgb(233, 179, 164);
+  --sh-beam-logo: #f6d3a6;
+  --sh-spot: rgba(240, 200, 150, 0.08);
+  --sh-dots: rgba(240, 210, 170, 0.10);
+}
+html[data-scheme="ember"][data-theme="light"] {
+  --sh-canvas: #faf7f3;
+  --sh-surface: #ffffff;
+  --sh-surface-2: #f3ede6;
+  --sh-elevated: #eae1d7;
+  --sh-line: #e6ddd3;
+  --sh-line-strong: #c8b9a9;
+  --sh-ink: #1a1410;
+  --sh-secondary: #4a3e34;
+  --sh-muted: #6b5c50;
+  --sh-link: #8a4b1f;
+  --sh-accent: #9a5426;
+  --sh-accent-ink: #ffffff;
+  --sh-electric: #7d421c;
+  --sh-focus: #9a5426;
+  --sh-header-bg: rgba(250, 247, 243, 0.88);
+  --sh-shadow-frame: 0 24px 60px rgba(60, 36, 16, 0.14), 0 1px 2px rgba(60, 36, 16, 0.06);
+  --sh-shadow-menu: 0 14px 32px rgba(60, 36, 16, 0.14);
+  --sh-grad-text: linear-gradient(100deg, #1a1410 0%, #3a2618 34%, #8a4b1f 62%, #9a4f3a 84%, #7a3b2c 100%);
+  --sh-grad-cta: linear-gradient(135deg, #8a4b1f 0%, #a8642f 50%, #9c4f3e 100%);
+  --sh-grad-cta-hover: linear-gradient(135deg, #743d17 0%, #915325 50%, #86402f 100%);
+  --sh-cta-ink: #ffffff;
+  --sh-aurora-1: rgba(214, 140, 80, 0.26);
+  --sh-aurora-2: rgba(232, 180, 110, 0.26);
+  --sh-aurora-3: rgba(214, 130, 112, 0.20);
+  --sh-aurora-4: rgba(180, 110, 70, 0.14);
+  --sh-logo-accent: #a8642f;
+  --sh-logo-accent-2: #9c4f3e;
+  --sh-beam-logo: #8a4b1f;
+  --sh-spot: rgba(150, 90, 40, 0.08);
+  --sh-dots: rgba(110, 70, 40, 0.12);
+}
+
+html[data-scheme="glacier"],
+html[data-scheme="glacier"][data-theme="dark"] {
+  --sh-canvas: #080a0d;
+  --sh-surface: #0f1318;
+  --sh-surface-2: #161b22;
+  --sh-elevated: #1e252e;
+  --sh-line: #232b35;
+  --sh-line-strong: #3a4654;
+  --sh-ink: #f4f7fa;
+  --sh-secondary: #c3ccd6;
+  --sh-muted: #8e9aa8;
+  --sh-link: #8fd3f4;
+  --sh-accent: #9fd4f0;
+  --sh-accent-ink: #080a0d;
+  --sh-electric: #5aa8d6;
+  --sh-focus: #9fd4f0;
+  --sh-header-bg: rgba(8, 10, 13, 0.84);
+  --sh-shadow-frame: 0 30px 80px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(180, 215, 240, 0.07), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+  --sh-shadow-menu: 0 18px 44px rgba(0, 0, 0, 0.7);
+  --sh-g1: #7cc4ea;
+  --sh-g2: #bfe6f5;
+  --sh-g3: #e3e9ef;
+  --sh-grad-brand: linear-gradient(115deg, #5fb0dc 0%, #7cc4ea 24%, #a9dcf0 52%, #d3e6ef 78%, #eef2f5 100%);
+  --sh-grad-text: linear-gradient(100deg, #ffffff 0%, #d9eef8 28%, #9fd6f0 52%, #c9dbe8 76%, #f1f4f7 100%);
+  --sh-grad-cta: linear-gradient(135deg, #f2f6f9 0%, #cfe6f2 42%, #9ccbe6 100%);
+  --sh-grad-cta-hover: linear-gradient(135deg, #ffffff 0%, #dceef7 42%, #b0d8ee 100%);
+  --sh-cta-ink: #08111a;
+  --sh-grad-border: linear-gradient(135deg, rgba(124, 196, 234, 0.85), rgba(191, 230, 245, 0.6) 50%, rgba(227, 233, 239, 0.85));
+  --sh-grad-rule: linear-gradient(90deg, transparent 0%, rgba(124, 196, 234, 0.5) 22%, rgba(191, 230, 245, 0.55) 52%, rgba(227, 233, 239, 0.45) 80%, transparent 100%);
+  --sh-aurora-1: rgba(94, 170, 214, 0.26);
+  --sh-aurora-2: rgba(160, 210, 235, 0.18);
+  --sh-aurora-3: rgba(200, 210, 222, 0.14);
+  --sh-aurora-4: rgba(70, 120, 170, 0.18);
+  --sh-logo-accent: #9fd4f0;
+  --sh-logo-accent-2: #e3e9ef;
+  --sh-beam-1: rgb(124, 196, 234);
+  --sh-beam-2: rgb(191, 230, 245);
+  --sh-beam-3: rgb(227, 233, 239);
+  --sh-beam-logo: #dff3fc;
+  --sh-spot: rgba(190, 220, 240, 0.08);
+  --sh-dots: rgba(200, 225, 240, 0.10);
+}
+html[data-scheme="glacier"][data-theme="light"] {
+  --sh-canvas: #f5f7f9;
+  --sh-surface: #ffffff;
+  --sh-surface-2: #edf1f4;
+  --sh-elevated: #e2e8ed;
+  --sh-line: #dde3e9;
+  --sh-line-strong: #b4c0cb;
+  --sh-ink: #0c1116;
+  --sh-secondary: #34404b;
+  --sh-muted: #55626e;
+  --sh-link: #0b5f8a;
+  --sh-accent: #0f5f8c;
+  --sh-accent-ink: #ffffff;
+  --sh-electric: #0b4c72;
+  --sh-focus: #0f5f8c;
+  --sh-header-bg: rgba(245, 247, 249, 0.88);
+  --sh-shadow-frame: 0 24px 60px rgba(12, 30, 46, 0.14), 0 1px 2px rgba(12, 30, 46, 0.06);
+  --sh-shadow-menu: 0 14px 32px rgba(12, 30, 46, 0.14);
+  --sh-grad-text: linear-gradient(100deg, #0c1116 0%, #14283a 36%, #0f5f8c 64%, #1d6f9c 84%, #2b4a60 100%);
+  --sh-grad-cta: linear-gradient(135deg, #0d4f78 0%, #146a99 50%, #1b5a80 100%);
+  --sh-grad-cta-hover: linear-gradient(135deg, #0a4266 0%, #105a84 50%, #154c6d 100%);
+  --sh-cta-ink: #ffffff;
+  --sh-aurora-1: rgba(94, 170, 214, 0.24);
+  --sh-aurora-2: rgba(150, 200, 228, 0.26);
+  --sh-aurora-3: rgba(170, 184, 198, 0.22);
+  --sh-aurora-4: rgba(80, 130, 180, 0.14);
+  --sh-logo-accent: #1d7fb0;
+  --sh-logo-accent-2: #4b6478;
+  --sh-beam-logo: #0f5f8c;
+  --sh-spot: rgba(40, 90, 130, 0.07);
+  --sh-dots: rgba(30, 60, 90, 0.11);
+}
+
+/* ---- Hero aurora / mesh, behind content, with the existing grain layer above it ---- */
+.sh-hero-aurora {
+  position: absolute;
+  inset: -6rem -50vw -4rem -50vw;
+  z-index: -1;
+  pointer-events: none;
+  overflow: clip;
+}
+.sh-hero-aurora::before,
+.sh-hero-aurora::after {
+  content: "";
+  position: absolute;
+  inset: -10%;
+  background:
+    radial-gradient(ellipse 46% 42% at 18% 8%, var(--sh-aurora-1) 0%, transparent 68%),
+    radial-gradient(ellipse 52% 48% at 78% 4%, var(--sh-aurora-2) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 38% at 62% 46%, var(--sh-aurora-3) 0%, transparent 72%),
+    radial-gradient(ellipse 36% 30% at 34% 62%, var(--sh-aurora-4) 0%, transparent 74%);
+  filter: blur(28px);
+}
+.sh-hero-aurora::after {
+  opacity: 0.55;
+  transform: translate3d(3%, 2%, 0) scale(1.06);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sh-hero-aurora::before { animation: sh-aurora-drift 26s var(--ease-in-out) infinite alternate; }
+  .sh-hero-aurora::after { animation: sh-aurora-drift 34s var(--ease-in-out) infinite alternate-reverse; }
+}
+@keyframes sh-aurora-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-2.5%, 1.5%, 0) scale(1.05); }
+}
+/* Fade the aurora into the canvas before the next section */
+.sh-hero-aurora {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
+}
+
+/* ---- Gradient headline ---- */
+.display-h1.grad-text .hero-line > span,
+.grad-text {
+  background-image: var(--sh-grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.display-h1.grad-text .hero-line { padding-bottom: 0.06em; }
+
+/* ---- Gradient CTA (keeps the metal rim + sheen) ---- */
+.sh-btn-primary {
+  background: var(--sh-grad-cta);
+  color: var(--sh-cta-ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  .sh-btn-primary:hover {
+    background: var(--sh-grad-cta-hover);
+    color: var(--sh-cta-ink);
+  }
+}
+
+/* ---- Gradient-stroke featured pricing card ---- */
+.price-card-featured {
+  border-color: transparent !important;
+  background:
+    linear-gradient(var(--sh-surface), var(--sh-surface)) padding-box,
+    var(--sh-grad-border) border-box;
+  box-shadow: 0 24px 60px -36px var(--sh-aurora-2);
+}
+
+/* ---- Gradient section rules ---- */
+main section.border-t,
+main .border-t.border-sh-line {
+  border-top-color: transparent;
+  background-image: var(--sh-grad-rule);
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  background-position: top left;
+}
+.hero-fade.border-t {
+  border-top-color: transparent;
+  background-image: var(--sh-grad-rule);
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  background-position: top left;
+}
+
+/* ---- Border Beam recoloured to the scheme gradient (border-beam ocean/sunset palette structure) ---- */
+.lib-beam::after {
+  background:
+    linear-gradient(var(--sh-beam-2) 0 0),
+    radial-gradient(70px 40px at 33% -7%, var(--sh-beam-1), transparent),
+    radial-gradient(60px 35px at 12% -5%, var(--sh-beam-2), transparent),
+    radial-gradient(40px 70px at 2% 68%, var(--sh-beam-3), transparent),
+    radial-gradient(180px 32px at 74% 100%, var(--sh-beam-3), transparent),
+    radial-gradient(85px 26px at 55% 100%, var(--sh-beam-2), transparent),
+    radial-gradient(74px 32px at 94% 0%, var(--sh-beam-1), transparent);
+}
+.lib-beam::before {
+  background: radial-gradient(60% 40% at 50% 0%, color-mix(in srgb, var(--sh-beam-2) 22%, transparent), transparent 70%);
+}
+html[data-theme="light"] .lib-beam::after {
+  background:
+    linear-gradient(var(--sh-beam-2) 0 0),
+    radial-gradient(70px 40px at 33% -7%, var(--sh-beam-1), transparent),
+    radial-gradient(180px 32px at 74% 100%, var(--sh-beam-3), transparent);
+}
+
+/* Logo beam recoloured */
+.brand-mark-wrap::after,
+html[data-theme="light"] .brand-mark-wrap::after {
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0%,
+    transparent 40%,
+    color-mix(in srgb, var(--sh-beam-logo) 35%, transparent) 56%,
+    var(--sh-beam-logo) 72%,
+    color-mix(in srgb, var(--sh-logo-accent-2) 45%, transparent) 86%,
+    transparent 96%,
+    transparent 100%
+  );
+}

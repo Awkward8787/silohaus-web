@@ -1,8 +1,9 @@
+import { useId } from "react";
 type MarkProps = { size?: number; className?: string };
 
 /**
  * Silohaus mark: a precise house outline holding three isolated silo chambers.
- * The taller centre silo carries the coral accent. Colours follow the theme tokens.
+ * The taller centre silo carries the scheme gradient accent. Colours follow the theme tokens.
  *
  * Hover/focus and entrance light come from the Border Beam (mono) port in styles.css
  * (.brand-mark-wrap::after), masked to this house outline so the beam rides the mark
@@ -10,6 +11,7 @@ type MarkProps = { size?: number; className?: string };
  * MIT License, Copyright (c) 2026 Jakub Antalik.
  */
 export function SilohausMark({ size = 28, className = "" }: MarkProps) {
+  const gid = "sh-logo-" + useId().replace(/:/g, "");
   return (
     <span className={`brand-mark-wrap ${className}`} style={{ width: size, height: size }}>
       <svg
@@ -28,8 +30,14 @@ export function SilohausMark({ size = 28, className = "" }: MarkProps) {
           strokeLinejoin="round"
         />
         <path className="brand-silo brand-silo-side" d="M8.2 24.6v-5.2a2.1 2.1 0 0 1 4.2 0v5.2Z" fill="currentColor" />
-        <path className="brand-silo brand-silo-mid" d="M13.9 24.6V14.4a2.1 2.1 0 0 1 4.2 0v10.2Z" fill="var(--sh-logo-accent)" />
+        <path className="brand-silo brand-silo-mid" d="M13.9 24.6V14.4a2.1 2.1 0 0 1 4.2 0v10.2Z" fill={`url(#${gid})`} />
         <path className="brand-silo brand-silo-side" d="M19.6 24.6v-5.2a2.1 2.1 0 0 1 4.2 0v5.2Z" fill="currentColor" />
+        <defs>
+          <linearGradient id={gid} x1="16" y1="12" x2="16" y2="25" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor="var(--sh-logo-accent)" />
+            <stop offset="1" stopColor="var(--sh-logo-accent-2)" />
+          </linearGradient>
+        </defs>
       </svg>
     </span>
   );

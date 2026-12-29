@@ -21,3 +21,16 @@ Grounded in the Sanity nocturnal command-center design system (`/workspace/desig
 - **Tokens:** `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)`, `--ease-in-out: cubic-bezier(0.65, 0, 0.35, 1)`.
 - **Patterns:** Press feedback (`scale(0.97)`), Arrow Relay on primary CTA, Selection Hop on segmented controls/tabs, Pen Underline on nav links, Plus-to-Cross on FAQ accordions.
 - **Accessibility:** GPU-composited properties only (`transform`, `opacity`), fine-pointer hover gating, visible `:focus-visible` rings, and full `prefers-reduced-motion: reduce` support.
+
+## 5. Gradient Color Schemes
+Anthony asked for a premium gradient scheme. Three switchable token sets live in `src/styles.css`, keyed by `html[data-scheme]`:
+
+| Scheme | `data-scheme` | Base | Gradient stops |
+| --- | --- | --- | --- |
+| Midnight Aurora (default) | `aurora` | `#060814` | teal `#3fe0c5` → indigo `#6c7bff` → violet `#a779ff` |
+| Ember Gold | `ember` | `#0b0908` | copper `#c87a45` → amber `#e8b46e` → rose gold `#e9b3a4` |
+| Glacier | `glacier` | `#080a0d` | ice `#7cc4ea` → cyan `#bfe6f5` → silver `#e3e9ef` |
+
+Switch by changing `data-scheme` on `<html>` in `index.html`, or preview with `?scheme=ember` / `?scheme=glacier`. Each scheme has a light-theme variant under `html[data-theme="light"]`.
+
+Applied as: hero aurora mesh (layered eased radial gradients + existing grain), gradient headline text, gradient primary CTA, scheme-tinted Border Beam on the preview frame and logo, gradient-stroke featured pricing card, gradient section rules, and the logo centre silo gradient. Status colours (Proxy Live, Checking, Halted) stay semantic and are not scheme-tinted.

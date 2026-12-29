@@ -36,6 +36,7 @@ export function HomePage() {
 
       {/* 1. Hero Section */}
       <section ref={heroRef} className="sh-hero-wrap pt-2 sm:pt-6">
+        <div className="sh-hero-aurora" aria-hidden="true" />
         <div className="sh-hero-dots" aria-hidden="true" />
         <div className="sh-hero-spot" aria-hidden="true" />
         <div className="sh-hero-bg" aria-hidden="true">
@@ -47,7 +48,7 @@ export function HomePage() {
 
         <div className="grid min-w-0 items-start gap-10 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-12">
           <div className="min-w-0">
-            <h1 className="display-h1 max-w-xl text-4xl sm:text-5xl lg:text-[3.35rem]">
+            <h1 className="display-h1 grad-text max-w-xl text-4xl sm:text-5xl lg:text-[3.35rem]">
               <span className="hero-line" style={{ "--i": 0 } as CSSProperties}>
                 <span>Silohaus keeps every</span>
               </span>{" "}
@@ -244,7 +245,7 @@ export function HomePage() {
             </div>
           </article>
 
-          <article className="price-card flex flex-col rounded-lg border border-sh-line-strong bg-sh-surface p-6">
+          <article className="price-card price-card-featured flex flex-col rounded-lg border border-sh-line-strong bg-sh-surface p-6">
             <div className="flex items-baseline justify-between gap-4">
               <h3 className="text-xl font-medium text-sh-ink">Business</h3>
               <span className="mono rounded bg-sh-surface-2 px-2 py-0.5 text-xs text-sh-ink">

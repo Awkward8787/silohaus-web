@@ -50,7 +50,7 @@ export function PricingPage() {
     <div className="space-y-12">
       <div className="max-w-2xl">
         <p className="mono text-xs uppercase tracking-wider text-sh-muted">Paid subscriptions only</p>
-        <h1 className="display-h1 mt-2 text-4xl sm:text-5xl">Pricing</h1>
+        <h1 className="display-h1 grad-text mt-2 text-4xl sm:text-5xl">Pricing</h1>
         <p className="mt-4 text-base text-sh-secondary">
           Pro and Business are the only plans. Card prices are charged by Square. Bitcoin and Lightning are charged by
           OpenNode at 10% below the card price. Annual card prices are $115 for Pro and $278 for Business.
@@ -89,7 +89,7 @@ export function PricingPage() {
             <article
               key={plan.id}
               className={`price-card flex flex-col rounded-lg border bg-sh-surface p-6 sm:p-8 ${
-                plan.highlighted ? "border-sh-line-strong" : "border-sh-line"
+                plan.highlighted ? "price-card-featured border-sh-line-strong" : "border-sh-line"
               }`}
             >
               <div className="flex items-center justify-between gap-3">
