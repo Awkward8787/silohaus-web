@@ -1,30 +1,42 @@
-import { Heading } from "@astryxdesign/core/Heading";
 import { useState } from "react";
+import { Reveal, RollingPrice, Segmented } from "../components/motion";
 import { Link } from "react-router-dom";
 import type { Interval, PayMethod, PlanId } from "../lib/pricing";
 import { quote } from "../lib/pricing";
 import { usePageTitle } from "./usePageTitle";
 
-const PLANS: { id: PlanId; name: string; points: string[] }[] = [
+const PLANS: {
+  id: PlanId;
+  name: string;
+  tagline: string;
+  badge?: string;
+  highlighted?: boolean;
+  points: string[];
+}[] = [
   {
     id: "pro",
     name: "Pro",
+    tagline: "For individual operators running unlimited profiles on one desktop.",
     points: [
-      "Unlimited local profiles and proxies",
-      "Mac and Windows apps",
-      "Updates while the subscription is active",
-      "Email support",
-      "1 computer",
+      "Unlimited local Chromium 148 profiles and proxies",
+      "Fail-closed IP, DNS, and WebRTC launch gate",
+      "Local REST API on 127.0.0.1:58888 & Cookie Robot",
+      "macOS and Windows desktop apps + updates while active",
+      "1 computer · Email support",
     ],
   },
   {
     id: "business",
     name: "Business",
+    tagline: "For agencies and multi-workstation teams managing client accounts.",
+    badge: "Up to 5 computers",
+    highlighted: true,
     points: [
       "Everything in Pro",
-      "Up to 5 computers",
-      "Priority support",
+      "Activate on up to 5 computers",
       "Commercial license for client and agency work",
+      "Priority email support",
+      "Ed25519 offline-capable license verification",
     ],
   },
 ];
@@ -35,74 +47,132 @@ export function PricingPage() {
   const [method, setMethod] = useState<PayMethod>("card");
 
   return (
-    <div>
-      <Heading level={1}>Pricing</Heading>
-      <p className="mt-4 max-w-2xl text-sh-secondary">
-        Subscriptions are paid. Pro and Business are the only plans. Card prices are charged by Square. Bitcoin and
-        Lightning are charged by OpenNode at 10% below the card price. Annual card prices are $115 for Pro and $278
-        for Business.
-      </p>
-      <div className="mt-8 flex flex-wrap gap-6">
-        <div role="group" aria-label="Billing period" className="flex border border-sh-line">
-          <Toggle pressed={interval === "monthly"} onClick={() => setInterval("monthly")}>
-            Monthly
-          </Toggle>
-          <Toggle pressed={interval === "annual"} onClick={() => setInterval("annual")}>
-            Annual
-          </Toggle>
-        </div>
-        <div role="group" aria-label="Payment method" className="flex border border-sh-line">
-          <Toggle pressed={method === "card"} onClick={() => setMethod("card")}>
-            Card via Square
-          </Toggle>
-          <Toggle pressed={method === "btc"} onClick={() => setMethod("btc")}>
-            Bitcoin / Lightning
-          </Toggle>
-        </div>
+    <div className="space-y-12">
+      <div className="max-w-2xl">
+        <p className="mono text-xs uppercase tracking-wider text-sh-muted">Paid subscriptions only</p>
+        <h1 className="display-h1 grad-text mt-2 text-4xl sm:text-5xl">Pricing</h1>
+        <p className="mt-4 text-base text-sh-secondary">
+          Pro and Business are the only plans. Card prices are charged by Square. Bitcoin and Lightning are charged by
+          OpenNode at 10% below the card price. Annual card prices are $115 for Pro and $278 for Business.
+        </p>
       </div>
-      <div className="mt-8 grid gap-4 md:grid-cols-2">
+
+      <div className="flex flex-wrap items-center gap-4">
+        <Segmented
+          label="Billing period"
+          value={interval}
+          onChange={setInterval}
+          options={[
+            { value: "monthly", label: "Monthly" },
+            { value: "annual", label: "Annual" },
+          ]}
+        />
+        <Segmented
+          label="Payment method"
+          value={method}
+          onChange={setMethod}
+          options={[
+            { value: "card", label: "Card via Square" },
+            { value: "btc", label: "Bitcoin / Lightning" },
+          ]}
+        />
+        <span className="mono text-xs text-sh-muted">
+          {interval === "annual" ? "Annual saves ~20% vs monthly" : "Switch to Annual to save ~20%"}
+          {method === "btc" ? " · 10% Bitcoin discount applied" : ""}
+        </span>
+      </div>
+
+      <Reveal className="reveal-stagger grid gap-6 md:grid-cols-2">
         {PLANS.map((plan) => {
           const price = quote(plan.id, interval, method);
           return (
-            <article key={plan.id} className="flex flex-col border border-sh-line bg-sh-surface p-6">
-              <h2 className="text-xl font-medium">{plan.name}</h2>
-              <p className="mono mt-4 text-3xl">{price.label}</p>
-              <ul className="mt-4 flex-1 space-y-2 text-sh-secondary">
+            <article
+              key={plan.id}
+              className={`price-card flex flex-col rounded-lg border bg-sh-surface p-6 sm:p-8 ${
+                plan.highlighted ? "price-card-featured border-sh-line-strong" : "border-sh-line"
+              }`}
+            >
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="text-2xl font-medium text-sh-ink">{plan.name}</h2>
+                {plan.badge ? (
+                  <span className="mono rounded bg-sh-surface-2 px-2.5 py-1 text-xs text-sh-ink">
+                    {plan.badge}
+                  </span>
+                ) : (
+                  <span className="mono text-xs text-sh-muted">1 computer</span>
+                )}
+              </div>
+
+              <p className="mt-2 text-sm text-sh-secondary">{plan.tagline}</p>
+
+              <div className="mt-6 border-y border-sh-line py-5">
+                <p className="mono text-4xl font-medium tracking-tight text-sh-ink"><RollingPrice label={price.label} /></p>
+                <p className="mt-1 text-xs text-sh-muted">
+                  Billed {interval === "monthly" ? "every month" : "annually"} via{" "}
+                  {method === "card" ? "Square (card)" : "OpenNode (Bitcoin / Lightning)"}
+                </p>
+              </div>
+
+              <ul className="mt-6 flex-1 space-y-3 text-sm text-sh-secondary">
                 {plan.points.map((point) => (
-                  <li key={point}>{point}</li>
+                  <li key={point} className="flex items-start gap-2.5">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                      className="mt-0.5 shrink-0 text-sh-ink"
+                    >
+                      <path
+                        d="M3.5 8.5L6.5 11.5L12.5 4.5"
+                        stroke="currentColor"
+                        strokeWidth="1.6"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                    <span>{point}</span>
+                  </li>
                 ))}
               </ul>
+
               <Link
                 to={`/checkout?plan=${plan.id}&interval=${interval}&method=${method}`}
-                className="mt-6 inline-flex min-h-11 items-center justify-center bg-sh-cobalt px-4 font-medium text-[#0A0C10]"
+                className={`mt-8 w-full ${plan.highlighted ? "sh-btn-primary" : "sh-btn-secondary"}`}
               >
                 Subscribe to {plan.name}
               </Link>
             </article>
           );
         })}
-      </div>
-    </div>
-  );
-}
+      </Reveal>
 
-function Toggle({
-  pressed,
-  onClick,
-  children,
-}: {
-  pressed: boolean;
-  onClick: () => void;
-  children: string;
-}) {
-  return (
-    <button
-      type="button"
-      aria-pressed={pressed}
-      onClick={onClick}
-      className={`min-h-11 px-4 ${pressed ? "bg-sh-elevated text-sh-ink" : "text-sh-secondary"}`}
-    >
-      {children}
-    </button>
+      <Reveal as="section" className="reveal-stagger grid gap-6 rounded-lg border border-sh-line bg-sh-surface p-6 sm:grid-cols-3">
+        <div>
+          <h3 className="text-sm font-medium text-sh-ink">7-day refund policy</h3>
+          <p className="mt-1.5 text-sm text-sh-secondary">
+            Card subscriptions qualify for a full refund within 7 days of initial purchase. See{" "}
+            <Link to="/refunds" className="text-sh-link hover:underline">
+              Refunds
+            </Link>
+            .
+          </p>
+        </div>
+        <div>
+          <h3 className="text-sm font-medium text-sh-ink">Bring your own proxies</h3>
+          <p className="mt-1.5 text-sm text-sh-secondary">
+            Silohaus does not resell proxy bandwidth or lock you into a proxy marketplace. Use any HTTP or SOCKS5
+            provider.
+          </p>
+        </div>
+        <div>
+          <h3 className="text-sm font-medium text-sh-ink">Email-only activation</h3>
+          <p className="mt-1.5 text-sm text-sh-secondary">
+            Sign in inside the desktop app with your subscription email. Licenses are signed with Ed25519 keys.
+          </p>
+        </div>
+      </Reveal>
+    </div>
   );
 }

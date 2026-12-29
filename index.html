@@ -1,7 +1,15 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-scheme="aurora">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      try {
+        var scheme = new URLSearchParams(location.search).get("scheme");
+        if (scheme === "aurora" || scheme === "ember" || scheme === "glacier") {
+          document.documentElement.setAttribute("data-scheme", scheme);
+        }
+      } catch (e) {}
+    </script>
     <script>
       try {
         var theme = localStorage.getItem("silohaus-theme");
@@ -11,24 +19,32 @@
       } catch (e) {}
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Silohaus</title>
+    <title>Silohaus — Local-First Multi-Profile Browser</title>
     <meta
       name="description"
-      content="Silohaus is a local-first multi-profile browser for Mac and Windows. Unlimited local profiles and proxies, with a fail-closed IP, DNS, and WebRTC check before launch."
+      content="Silohaus is a local-first isolated multi-profile browser for Mac and Windows. Unlimited local profiles and proxies, with a fail-closed IP, DNS, and WebRTC gate before every launch."
     />
     <link rel="canonical" href="https://silohaus.online/" />
     <link rel="icon" href="/silohaus-icon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta property="og:title" content="Silohaus" />
+    <meta property="og:title" content="Silohaus — Local-First Multi-Profile Browser" />
     <meta
       property="og:description"
-      content="Local-first multi-profile browser for Mac and Windows. Unlimited local profiles and proxies."
+      content="Unlimited local Chromium 148 profiles and proxies for Mac and Windows, with a fail-closed IP, DNS, and WebRTC launch gate."
     />
     <meta property="og:image" content="https://silohaus.online/og.png" />
     <meta property="og:url" content="https://silohaus.online/" />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#0A0C10" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Silohaus — Local-First Multi-Profile Browser" />
+    <meta
+      name="twitter:description"
+      content="Unlimited local Chromium 148 profiles and proxies for Mac and Windows, with a fail-closed IP, DNS, and WebRTC launch gate."
+    />
+    <meta name="twitter:image" content="https://silohaus.online/og.png" />
+    <meta name="theme-color" content="#060814" />
   </head>
   <body>
     <div id="root"></div>

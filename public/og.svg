@@ -1,18 +1,52 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#0A0C10"/>
-  <svg x="64" y="155" width="320" height="320" viewBox="0 0 1024 1024">
-    <defs>
-      <radialGradient id="bg" cx="50%" cy="36%" r="78%"><stop offset="0" stop-color="#121722"/><stop offset="1" stop-color="#0A0C10"/></radialGradient>
-      <linearGradient id="lit" x1="0" y1="0" x2="0.25" y2="1"><stop offset="0" stop-color="#F4F7FB"/><stop offset="0.5" stop-color="#E8EDF5"/><stop offset="1" stop-color="#C3CDDD"/></linearGradient>
-      <linearGradient id="shade" x1="1" y1="1" x2="0.75" y2="0"><stop offset="0" stop-color="#D5DDEA"/><stop offset="1" stop-color="#9FADC4"/></linearGradient>
-      <linearGradient id="cob" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6EA0FF"/><stop offset="1" stop-color="#3B76F0"/></linearGradient>
-    </defs>
-    <rect width="1024" height="1024" fill="url(#bg)"/>
-    <path d="M 272.00 346.00 A 170.00 170.00 0 0 1 442.00 176.00 L 708.00 176.00 A 44.00 44.00 0 0 1 752.00 220.00 L 752.00 302.00 A 10.00 10.00 0 0 1 742.00 312.00 L 424.00 312.00 A 16.00 16.00 0 0 0 408.00 328.00 L 408.00 428.00 A 16.00 16.00 0 0 0 424.00 444.00 L 493.00 444.00 A 10.00 10.00 0 0 1 503.00 454.00 L 503.00 570.00 A 10.00 10.00 0 0 1 493.00 580.00 L 316.00 580.00 A 44.00 44.00 0 0 1 272.00 536.00 Z" fill="url(#lit)"/>
-    <g transform="rotate(180 512.0 512.0)"><path d="M 272.00 346.00 A 170.00 170.00 0 0 1 442.00 176.00 L 708.00 176.00 A 44.00 44.00 0 0 1 752.00 220.00 L 752.00 302.00 A 10.00 10.00 0 0 1 742.00 312.00 L 424.00 312.00 A 16.00 16.00 0 0 0 408.00 328.00 L 408.00 428.00 A 16.00 16.00 0 0 0 424.00 444.00 L 493.00 444.00 A 10.00 10.00 0 0 1 503.00 454.00 L 503.00 570.00 A 10.00 10.00 0 0 1 493.00 580.00 L 316.00 580.00 A 44.00 44.00 0 0 1 272.00 536.00 Z" fill="url(#shade)"/></g>
-    <rect x="497.00" y="444.00" width="30.00" height="136.00" rx="6.60" fill="url(#cob)"/>
+  <defs>
+    <radialGradient id="a1" cx="12%" cy="0%" r="60%">
+      <stop offset="0" stop-color="#2dd4bf" stop-opacity="0.34"/>
+      <stop offset="0.45" stop-color="#2dd4bf" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="a2" cx="86%" cy="0%" r="66%">
+      <stop offset="0" stop-color="#5b6cff" stop-opacity="0.42"/>
+      <stop offset="0.48" stop-color="#5b6cff" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#5b6cff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="a3" cx="64%" cy="40%" r="46%">
+      <stop offset="0" stop-color="#8b5cf6" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="word" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.22" stop-color="#e8fbf7"/>
+      <stop offset="0.42" stop-color="#8feeda"/>
+      <stop offset="0.68" stop-color="#9fb0ff"/>
+      <stop offset="0.86" stop-color="#b79cff"/>
+      <stop offset="1" stop-color="#d3c2ff"/>
+    </linearGradient>
+    <linearGradient id="silo" x1="16" y1="12" x2="16" y2="25" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5fe3cf"/>
+      <stop offset="1" stop-color="#8f86ff"/>
+    </linearGradient>
+    <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3fe0c5" stop-opacity="0"/>
+      <stop offset="0.22" stop-color="#3fe0c5" stop-opacity="0.6"/>
+      <stop offset="0.52" stop-color="#6c7bff" stop-opacity="0.65"/>
+      <stop offset="0.8" stop-color="#a779ff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#a779ff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#060814"/>
+  <rect width="1200" height="630" fill="url(#a1)"/>
+  <rect width="1200" height="630" fill="url(#a2)"/>
+  <rect width="1200" height="630" fill="url(#a3)"/>
+  <svg x="96" y="171" width="288" height="288" viewBox="0 0 32 32">
+    <path d="M4 14.6 16 4.2 28 14.6V28H4Z" stroke="#f3f5fc" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+    <path d="M8.2 24.6v-5.2a2.1 2.1 0 0 1 4.2 0v5.2Z" fill="#f3f5fc"/>
+    <path d="M13.9 24.6V14.4a2.1 2.1 0 0 1 4.2 0v10.2Z" fill="url(#silo)"/>
+    <path d="M19.6 24.6v-5.2a2.1 2.1 0 0 1 4.2 0v5.2Z" fill="#f3f5fc"/>
   </svg>
-  <text x="430" y="290" fill="#F2F5FA" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="84">Silohaus</text>
-  <text x="430" y="360" fill="#B8C4D9" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="32">Local-first multi-profile browser</text>
-  <text x="430" y="420" fill="#6EA0FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="24">Mac and Windows</text>
+  <text x="440" y="330" fill="url(#word)" font-family="IBM Plex Sans" font-weight="500" font-size="92" letter-spacing="-3.2">Silohaus</text>
+  <text x="444" y="400" fill="#bcc4dc" font-family="IBM Plex Sans" font-weight="400" font-size="32">Local-first multi-profile browser</text>
+  <text x="444" y="446" fill="#9aa5c6" font-family="JetBrains Mono" font-weight="400" font-size="22">Mac and Windows · Chromium 148 · 127.0.0.1:58888</text>
+  <rect x="96" y="534" width="1008" height="1" fill="url(#rule)"/>
+  <text x="96" y="574" fill="#8d97b8" font-family="JetBrains Mono" font-size="18">silohaus.online</text>
 </svg>
