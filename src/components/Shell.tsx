@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { SilohausMark, SilohausWordmark } from "./SilohausLogo";
 import { CONTACT_EMAIL, CONTACT_MAILTO } from "../lib/contact";
 import { useColorMode } from "../theme-context";
 
@@ -83,11 +84,11 @@ export function Shell({ children }: { children: ReactNode }) {
           <div className="flex items-center gap-6">
             <Link
               to="/"
-              className="inline-flex min-h-11 items-center gap-2.5 text-base font-semibold tracking-tight text-sh-ink no-underline"
+              className="brand-lockup inline-flex min-h-11 items-center gap-2.5 text-sh-ink no-underline"
               aria-current={location.pathname === "/" ? "page" : undefined}
             >
               <SilohausMark />
-              <span>Silohaus</span>
+              <SilohausWordmark />
             </Link>
 
             <nav aria-label="Main" className="hidden items-center gap-5 md:flex">
@@ -257,10 +258,10 @@ export function Shell({ children }: { children: ReactNode }) {
           <div className="min-w-0">
             <Link
               to="/"
-              className="inline-flex items-center gap-2.5 text-base font-semibold tracking-tight text-sh-ink no-underline"
+              className="brand-lockup inline-flex items-center gap-2.5 text-sh-ink no-underline"
             >
               <SilohausMark />
-              <span>Silohaus</span>
+              <SilohausWordmark />
             </Link>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-sh-secondary">
               Local-first isolated multi-profile browser for Mac and Windows. Unlimited local profiles, fail-closed
@@ -317,16 +318,5 @@ export function Shell({ children }: { children: ReactNode }) {
         </div>
       </footer>
     </div>
-  );
-}
-
-function SilohausMark() {
-  return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <rect x="2" y="2" width="20" height="20" rx="4" stroke="currentColor" strokeWidth="1.75" />
-      <rect x="6" y="6" width="5" height="12" rx="1" fill="currentColor" />
-      <rect x="13" y="6" width="5" height="5" rx="1" fill="var(--sh-accent)" />
-      <rect x="13" y="13" width="5" height="5" rx="1" stroke="currentColor" strokeWidth="1.5" />
-    </svg>
   );
 }

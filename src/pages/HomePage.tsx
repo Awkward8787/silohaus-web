@@ -1,5 +1,6 @@
 import { useRef, useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
+import { BorderBeam } from "../components/BorderBeam";
 import { AccordionItem, Reveal, RollingPrice, Segmented, useSpotlight } from "../components/motion";
 import { ProfileShowcase } from "../components/ProfileShowcase";
 import { COMPARE_ROWS, FAQS, FEATURES, OCTO_SOURCE } from "../content/site";
@@ -111,7 +112,9 @@ export function HomePage() {
           </div>
 
           <div className="hero-frame min-w-0">
-            <ProfileShowcase />
+            <BorderBeam className="beam-wrap" radius={8} duration={10} strength={0.75}>
+              <ProfileShowcase />
+            </BorderBeam>
           </div>
         </div>
       </section>

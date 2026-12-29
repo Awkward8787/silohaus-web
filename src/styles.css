@@ -921,3 +921,168 @@ html[data-theme="light"] { --sh-spot: rgba(11, 11, 11, 0.05); --sh-dots: rgba(11
   .sh-btn-primary::after { display: none; }
   .roll-strip { transition: none; }
 }
+
+/* Brand lockup */
+:root, html[data-theme="dark"] { --sh-logo-accent: #f36458; }
+html[data-theme="light"] { --sh-logo-accent: #d93f32; }
+
+.brand-word {
+  font-family: var(--font-sans);
+  font-size: 1.1875rem;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  color: var(--sh-ink);
+}
+.brand-mark { display: block; flex-shrink: 0; overflow: visible; }
+
+/* ======================================================================
+   Library effects ported from /workspace/animation-libraries (MIT, (c) 2026 Jakub Antalik)
+   ====================================================================== */
+
+/* Border Beam (border-beam, mono palette) — rotating conic mask over a border ring */
+@property --beam-angle { syntax: "<angle>"; initial-value: 0deg; inherits: true; }
+@property --beam-opacity { syntax: "<number>"; initial-value: 0; inherits: true; }
+
+.lib-beam {
+  position: relative;
+  border-radius: var(--beam-radius, 8px);
+  isolation: isolate;
+}
+.lib-beam::after,
+.lib-beam::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--beam-radius, 8px);
+  pointer-events: none;
+  opacity: 0;
+}
+.lib-beam::after {
+  padding: 1px;
+  background:
+    linear-gradient(#fff 0 0),
+    radial-gradient(70px 40px at 33% -7%, rgb(200 200 200), transparent),
+    radial-gradient(60px 35px at 12% -5%, rgb(160 160 160), transparent),
+    radial-gradient(180px 32px at 74% 100%, rgb(190 190 190), transparent),
+    radial-gradient(74px 32px at 94% 0%, rgb(210 210 210), transparent);
+  -webkit-mask:
+    conic-gradient(from var(--beam-angle),
+      transparent 0%, transparent 30%,
+      rgba(255, 255, 255, 0.1) 36%, rgba(255, 255, 255, 0.35) 44%,
+      #fff 52%, #fff 80%,
+      rgba(255, 255, 255, 0.35) 86%, rgba(255, 255, 255, 0.1) 92%,
+      transparent 95%, transparent 100%),
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: source-in, xor;
+  mask:
+    conic-gradient(from var(--beam-angle),
+      transparent 0%, transparent 30%,
+      rgba(255, 255, 255, 0.1) 36%, rgba(255, 255, 255, 0.35) 44%,
+      #fff 52%, #fff 80%,
+      rgba(255, 255, 255, 0.35) 86%, rgba(255, 255, 255, 0.1) 92%,
+      transparent 95%, transparent 100%),
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: intersect, exclude;
+  z-index: 2;
+}
+.lib-beam::before {
+  background: radial-gradient(60% 40% at 50% 0%, rgb(255 255 255 / 0.08), transparent 70%);
+  -webkit-mask-image: conic-gradient(from var(--beam-angle),
+      transparent 0%, transparent 22%,
+      rgba(255, 255, 255, 0.12) 28%, rgba(255, 255, 255, 0.4) 36%,
+      #fff 46%, #fff 82%,
+      rgba(255, 255, 255, 0.4) 88%, rgba(255, 255, 255, 0.12) 94%,
+      transparent 97%, transparent 100%);
+  mask-image: conic-gradient(from var(--beam-angle),
+      transparent 0%, transparent 22%,
+      rgba(255, 255, 255, 0.12) 28%, rgba(255, 255, 255, 0.4) 36%,
+      #fff 46%, #fff 82%,
+      rgba(255, 255, 255, 0.4) 88%, rgba(255, 255, 255, 0.12) 94%,
+      transparent 97%, transparent 100%);
+  z-index: 1;
+}
+html[data-theme="light"] .lib-beam::after {
+  background:
+    linear-gradient(#0b0b0b 0 0),
+    radial-gradient(70px 40px at 33% -7%, rgb(60 60 60), transparent);
+}
+
+.lib-beam[data-beam-mode="spin"]::after { opacity: calc(0.85 * var(--beam-strength, 1)); animation: lib-beam-spin var(--beam-duration, 9s) linear infinite; }
+.lib-beam[data-beam-mode="spin"]::before { opacity: calc(0.6 * var(--beam-strength, 1)); animation: lib-beam-spin var(--beam-duration, 9s) linear infinite; }
+
+@keyframes lib-beam-spin { to { --beam-angle: 360deg; } }
+
+.beam-wrap { display: block; min-width: 0; }
+.beam-wrap > .sh-app-frame { height: 100%; }
+
+/* Metal rim (metal-fx, silver preset) — hairline of light along the top inside edge,
+   ported from engine/rim.ts (white 90%, offset 0/1, blur 0.5) as an inset box-shadow. */
+.sh-btn-primary {
+  box-shadow:
+    inset 0 1px 0.5px rgb(255 255 255 / 0.55),
+    inset 0 -1px 0.5px rgb(0 0 0 / 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lib-beam::after,
+  .lib-beam::before { animation: none !important; }
+  .lib-beam[data-beam-mode="spin"]::after { opacity: calc(0.35 * var(--beam-strength, 1)); }
+}
+
+/* Logo beam: Border Beam mono rotate, masked to the house outline (not a box). */
+.brand-mark-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+.brand-mark-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* Coral head: the resting stroke is already near-white, so a white beam would not read. */
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0%,
+    transparent 40%,
+    rgba(243, 100, 88, 0.35) 56%,
+    #f36458 72%,
+    rgba(243, 100, 88, 0.35) 86%,
+    transparent 96%,
+    transparent 100%
+  );
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 14.6 16 4.2 28 14.6V28H4Z' fill='none' stroke='white' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 14.6 16 4.2 28 14.6V28H4Z' fill='none' stroke='white' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0;
+}
+html[data-theme="light"] .brand-mark-wrap::after {
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0%,
+    transparent 42%,
+    rgba(217, 63, 50, 0.35) 58%,
+    #d93f32 72%,
+    rgba(217, 63, 50, 0.35) 84%,
+    transparent 94%,
+    transparent 100%
+  );
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brand-mark-wrap::after {
+    animation: brand-beam-enter 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+  }
+  .brand-lockup:hover .brand-mark-wrap::after,
+  .brand-lockup:focus-visible .brand-mark-wrap::after {
+    opacity: 0.95;
+    animation: lib-beam-spin 2.2s linear infinite;
+  }
+}
+@keyframes brand-beam-enter {
+  0% { --beam-angle: 0deg; opacity: 0; }
+  18% { opacity: 0.95; }
+  78% { opacity: 0.85; }
+  100% { --beam-angle: 360deg; opacity: 0; }
+}
